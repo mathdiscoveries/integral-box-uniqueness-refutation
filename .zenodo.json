@@ -19,6 +19,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25030813",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "arXiv:2602.02349",
       "relation": "cites",
       "scheme": "arxiv"

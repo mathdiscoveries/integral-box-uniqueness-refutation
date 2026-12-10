@@ -18,12 +18,12 @@ sources:
   - title: "Disproof of Uniqueness of Minimum-Surface Integral Boxes"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
+    id: "https://doi.org/10.5281/zenodo.25030813"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
+    location: "https://doi.org/10.5281/zenodo.25030813"
     relationship: other
     author_endorsement: participated
-    note: "Companion page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/integral-box-uniqueness-refutation."
   - title: "On integral boxes of minimal surface"
     authors:
       - "Jonathan Rotge"

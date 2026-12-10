@@ -11,6 +11,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "7de308af5682d986f8387f8606a0aea5a1362a6f045710cd67ffecd6d5cace48",
+      "source_lines": 27,
+      "reader_sha256": "76e618ef1cefb1e755ce697f53e34a3f781080283521861d5dc99714f5c81034",
+      "reader_lines": 28,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "IntegralBoxUniqueness/fidelity.json",
       "source_sha256": "2bc397faa44c063232aec6890756ffaf31ce3376fbaae1b050862f728b755b66",
       "source_lines": 258,
