@@ -136,7 +136,13 @@ sources:
     author_endorsement: n/a
     note: "Contextual OEIS sequence recording the related relaxed volume >= n variant."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/robertbsmith/integral-box-uniqueness"
+    relationship: independent
+    note: "Earlier Lean 4 disproof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460) of not_minimum_surface_box_unique at the smaller 3D volume n_0 = 3232819590, plus interleaving and three-prime uniqueness theorems; our package independently formalizes the distinct volume V = 136541609120 with exact minimizer multiplicity 2, k = 2 uniqueness, prime-cube scaling (q > 81424988), and the sharp all-k >= 4 prime-padding threshold p >= 3607."
+  - id: "https://doi.org/10.5281/zenodo.25026287"
+    relationship: independent
+    note: "Earlier Zenodo deposit (Josh Roberts, 2026-12-09T22:44Z; API record and main.tex consulted, tarball not executed) describing a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique; our package is an independent Lean 4.35 / Mathlib formalization at explicit volume V = 136541609120 covering k = 2 uniqueness, exact 3D multiplicity 2, prime-cube scaling, and the sharp all-k >= 4 prime-padding cutoff p >= 3607."
 
 status:
   scope: "Independent derivation and pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique for all n >= 1 when k = 2; non-unique for infinitely many volumes in every dimension k >= 3), following earlier disproofs posted by Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; Lean 4.36 deposit). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 compared declarations in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."

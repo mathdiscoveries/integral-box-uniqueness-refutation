@@ -11,14 +11,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "7de308af5682d986f8387f8606a0aea5a1362a6f045710cd67ffecd6d5cace48",
-      "source_lines": 27,
-      "reader_sha256": "76e618ef1cefb1e755ce697f53e34a3f781080283521861d5dc99714f5c81034",
-      "reader_lines": 28,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "IntegralBoxUniqueness/fidelity.json",
       "source_sha256": "2bc397faa44c063232aec6890756ffaf31ce3376fbaae1b050862f728b755b66",
       "source_lines": 258,
@@ -44,10 +36,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "f02ddeb98695cb6d15a9f42bb96334028f93ad01f752f2e968b35720eaa81c83",
-      "source_lines": 190,
-      "reader_sha256": "22fb3e51abf831460e642a08ee99f09561c1eb130fc48bff332726971b2825bd",
-      "reader_lines": 190,
+      "source_sha256": "b7c4fcccb83749088c220bde8b9ddbae93b7f320a7d01fe315c438c97411616c",
+      "source_lines": 196,
+      "reader_sha256": "a699a0f535f0c45cad78e1b6bf7a39774d132a964258592c1fa3d1a0513565c3",
+      "reader_lines": 196,
       "summary": "standalone reader metadata export"
     }
   ]
