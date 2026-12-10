@@ -58,8 +58,8 @@
       "path": "IntegralBoxUniqueness/fidelity.json",
       "source_sha256": "f86c7a56045b2cac6753604b0a91ab64150be2dca806cfec401de5161ccb86c7",
       "source_lines": 259,
-      "reader_sha256": "8be4adeb6b2cba6a9787fc5e65644d4c53d341b91b1bb9fb37d6bb83594ffedd",
-      "reader_lines": 214,
+      "reader_sha256": "1d617fb6209a3ceec7fe78b9ced7edf3e1e67a62308d6b63b1904cb68c9d9cf6",
+      "reader_lines": 213,
       "summary": "standalone reader metadata export"
     },
     {
@@ -72,9 +72,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "78e965c3f47e8f79ec3a7873538e4af57e221c057fb4088f1c73e8cf1664b8c1",
+      "source_sha256": "6f3b8a6eca49ca5aa9aa35e97ed8e7a82d165bde84c37c1cb94cb918279a225c",
       "source_lines": 68,
-      "reader_sha256": "3604ef0c1c8e6447167c1be9f1dd9ae025844d80b9765f4d11d2bb4b6f4fa0e2",
+      "reader_sha256": "11cbacb938c0a32a49d7442a7084b60d4ca755e9a74edcfe1941aac97b0062f2",
       "reader_lines": 70,
       "summary": "reader checksum note added"
     },

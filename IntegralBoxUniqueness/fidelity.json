@@ -207,8 +207,7 @@
     "summary": "All nine claims, including seven main results and two supporting lemmas, match their Lean propositions. The nine definitions preserve the mathematical domain and objective.",
     "disclosures": [
       "This statement-fidelity assessment did not execute a Lean build. Mechanical kernel verification is recorded separately in IntegralBoxUniqueness/receipt.json and IntegralBoxUniqueness/axioms.out.",
-      "C04 covers the uniqueness consequence of equation (1.1). The extremal-divisor formulas are outside its scope.",
-      "The source-collection identifier is supplied. The canonical JSON digest of the theorem data, its nine statement digests, and the file digests for the back-translation and first reading were independently reproduced."
+      "C04 covers the uniqueness consequence of equation (1.1). The extremal-divisor formulas are outside its scope."
     ]
   }
 }
