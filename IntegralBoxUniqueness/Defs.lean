@@ -1,7 +1,19 @@
 /-
+Copyright 2026 The Formal Conjectures Authors.
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Tyler B. Hughes
+Authors: The Formal Conjectures Authors, Tyler B. Hughes
+
+Notice of modifications (Apache License, Version 2.0, Section 4(b)-(c)):
+The four core definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`),
+their `Decidable` instances, and `edge_le_volume` (with proof adapted from
+`Finset.single_le_prod'` to `Finset.single_le_prod`) are adapted from
+`google-deepmind/formal-conjectures`
+(`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`, commit
+`a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0). Local additions and
+modifications in this file place them under `namespace IntegralBoxUniqueness` and
+add the package-specific constants/helpers (`boxV`, `boxS`, `boxD1`, `boxD2`,
+`paddedEdge`) together with `halfSurfaceArea_eq_volume_mul_inv_sum`.
 -/
 module
 
@@ -16,9 +28,14 @@ public import Mathlib.Tactic.FieldSimp
 /-!
 # Definitions and Basic Properties (`IntegralBoxUniqueness.Defs`)
 
-Shared definitions matching `Challenge.lean` verbatim, together with `edge_le_volume` and
-`halfSurfaceArea_eq_volume_mul_inv_sum` certifying the equivalence between minimizing
-`halfSurfaceArea` and minimizing `∑ 1 / d_i` in problem `(P_{n,k})` of Rotgé–Tenenbaum (2026).
+The four core definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`),
+their `Decidable` instances, and `edge_le_volume` are adapted from the upstream Google DeepMind
+Formal Conjectures specification (`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`,
+commit `a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0) and match `Challenge.lean`.
+This module also introduces the package-specific constants and helpers (`boxV`, `boxS`, `boxD1`,
+`boxD2`, `paddedEdge`) and proves `halfSurfaceArea_eq_volume_mul_inv_sum` certifying the
+equivalence between minimizing `halfSurfaceArea` and minimizing `∑ 1 / d_i` in problem `(P_{n,k})`
+of Rotgé–Tenenbaum (2026).
 -/
 
 @[expose] public section

@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "IntegralBoxUniqueness/Verify.lean",
-  "print_axioms_statements": 14,
+  "declarations_verified": 14,
+  "axioms_stdout_sha256": "459c4fa92079888d9dc1310665903200e1ed625644876a89007e27a78bf50fe7",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 104,
+      "line": 122,
       "kind": "division_operator",
       "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
       "snippet": "(halfSurfaceArea d : ℚ) = (n : ℚ) * ∑ i : Fin k, (1 : ℚ) / (d i : ℚ)",
@@ -21,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 133,
+      "line": 151,
       "kind": "nat_truncating_sub",
       "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
       "snippet": "∃ d₁ d₂ : SideTuple (boxV * p ^ (k - 3)) k,",
@@ -51,425 +52,6 @@
     },
     "errors": []
   },
-  "target": "IntegralBoxUniqueness",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "IntegralBoxUniqueness/Sanity.lean",
-  "source_files": 7,
-  "sources_sha256": "f31c82339fcdcd370bcd031ce36ecce605f9cbb4c26f568469004b49162076ad",
-  "per_file_sha256": {
-    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
-    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
-    "IntegralBoxUniqueness/Defs.lean": "76ea3c8c0a45b558f28c4e310dcb09c382b6f84f90e68dbf57d41c12f1b3eaee",
-    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
-    "IntegralBoxUniqueness/DimTwo.lean": "e0041fe7ef512a9cd09053926b9b14f9960f5205613d8bf772eff04815270572",
-    "IntegralBoxUniqueness/Sanity.lean": "19426ba459833f66f7db119d4d830ff876aabfe2b467c6950d536c5e915406ec",
-    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a"
-  },
-  "inputs_sha256": {
-    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a",
-    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
-    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
-    "IntegralBoxUniqueness/Defs.lean": "76ea3c8c0a45b558f28c4e310dcb09c382b6f84f90e68dbf57d41c12f1b3eaee",
-    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
-    "IntegralBoxUniqueness/DimTwo.lean": "e0041fe7ef512a9cd09053926b9b14f9960f5205613d8bf772eff04815270572",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695"
-  },
-  "per_file_code_signatures": {
-    "IntegralBoxUniqueness.lean": {
-      "code_sha256": "8daccc15821f22d455b5f230dc68e16771bca8373813525d6a8db7531614e792",
-      "code_lines": 5,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/AllDims.lean": {
-      "code_sha256": "9946eef28b1825d67eb939d82a39a0d045302de8e6b2bd68af3b480bb49eba23",
-      "code_lines": 1720,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          420,
-          false,
-          "decl_doc"
-        ],
-        [
-          469,
-          false,
-          "mod_doc"
-        ],
-        [
-          578,
-          false,
-          "decl_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ],
-        [
-          930,
-          false,
-          "decl_doc"
-        ],
-        [
-          1090,
-          false,
-          "decl_doc"
-        ],
-        [
-          1648,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/Defs.lean": {
-      "code_sha256": "e0b700fa2584f9bb58d19cb4c351330e3bb9d907470d0a3a10ef9d3cbcf26f45",
-      "code_lines": 59,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/DimThree.lean": {
-      "code_sha256": "0c42a8100b70b6240591f9ea6ef0e3d4fa3182618dcfeb892732b2591d922b60",
-      "code_lines": 381,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          206,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/DimTwo.lean": {
-      "code_sha256": "8d4ee20401315c01e11893f305eb7e69ecc23f8a5b400c12f0d80e01598c026b",
-      "code_lines": 62,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/Sanity.lean": {
-      "code_sha256": "0a1ec9f34ccc501679c27dcd89e2232ae0410254f91b35014c8fe8c68532c86f",
-      "code_lines": 71,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "IntegralBoxUniqueness/Verify.lean": {
-      "code_sha256": "5d053bbc41cb423caf9be52ada075b3cdc2dfb9c6968103a1f1cef35a4fe9865",
-      "code_lines": 16,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695",
-    "lakefile.toml": "ef2873a4aca23454d5f39edc60da72c4b4058f77790d6726c11de3f72e3fa0e2"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_unsorted_excluded",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_zero_volume",
-      "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_halfSurfaceArea",
-      "IntegralBoxUniqueness.Sanity.sanity_pos_boxV_boxS",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_boxV_ne_boxS",
-      "IntegralBoxUniqueness.Sanity.sanity_pos_boxD1_boxD2",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_boxD1_ne_boxD2",
-      "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous",
-      "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous",
-      "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous",
-      "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous",
-      "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous",
-      "IntegralBoxUniqueness.Sanity.sanity_pos_paddedEdge_positions",
-      "IntegralBoxUniqueness.Sanity.sanity_neg_paddedEdge_unsorted",
-      "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 6,
-    "positive_tests": 5,
-    "negative_tests": 8,
-    "errors": []
-  },
-  "declarations_verified": 14,
-  "axioms_stdout_sha256": "459c4fa92079888d9dc1310665903200e1ed625644876a89007e27a78bf50fe7",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -879,7 +461,442 @@
         "name": "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer",
         "statement": "¬IntegralBoxUniqueness.IsMinimizer ![1, 1, 4]"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box",
+        "IntegralBoxUniqueness.Sanity.sanity_pos_boxD1_boxD2",
+        "IntegralBoxUniqueness.Sanity.sanity_pos_boxV_boxS",
+        "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small",
+        "IntegralBoxUniqueness.Sanity.sanity_pos_paddedEdge_positions",
+        "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer"
+      ],
+      "negative": [
+        "IntegralBoxUniqueness.Sanity.sanity_neg_boxD1_ne_boxD2",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_boxV_ne_boxS",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_halfSurfaceArea",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_paddedEdge_unsorted",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_unsorted_excluded",
+        "IntegralBoxUniqueness.Sanity.sanity_neg_zero_volume"
+      ]
+    }
   },
-  "axioms_out": "IntegralBoxUniqueness/axioms.out"
+  "target": "IntegralBoxUniqueness",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "IntegralBoxUniqueness/Sanity.lean",
+  "source_files": 7,
+  "sources_sha256": "327a266cad23ff841482cfee4f53d48a2550fc98083b12e1075ea8254247943a",
+  "per_file_sha256": {
+    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
+    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
+    "IntegralBoxUniqueness/Defs.lean": "3d050ac4eca960f466aea504f20c21eac572572ae97ff1fb6a55fcebde9f27f6",
+    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
+    "IntegralBoxUniqueness/DimTwo.lean": "e31fa371c499312413af75e5fd27a5e8d25410f6827a137e48bffd158acf8257",
+    "IntegralBoxUniqueness/Sanity.lean": "93906c4475d0e1d7ec5ee78b97b9998780e4fa55b5a15a577bcf7111bbb92929",
+    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a"
+  },
+  "inputs_sha256": {
+    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a",
+    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
+    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
+    "IntegralBoxUniqueness/Defs.lean": "3d050ac4eca960f466aea504f20c21eac572572ae97ff1fb6a55fcebde9f27f6",
+    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
+    "IntegralBoxUniqueness/DimTwo.lean": "e31fa371c499312413af75e5fd27a5e8d25410f6827a137e48bffd158acf8257",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695"
+  },
+  "per_file_code_signatures": {
+    "IntegralBoxUniqueness.lean": {
+      "code_sha256": "8daccc15821f22d455b5f230dc68e16771bca8373813525d6a8db7531614e792",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/AllDims.lean": {
+      "code_sha256": "9946eef28b1825d67eb939d82a39a0d045302de8e6b2bd68af3b480bb49eba23",
+      "code_lines": 1720,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "mod_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ],
+        [
+          1090,
+          false,
+          "decl_doc"
+        ],
+        [
+          1648,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Defs.lean": {
+      "code_sha256": "e0b700fa2584f9bb58d19cb4c351330e3bb9d907470d0a3a10ef9d3cbcf26f45",
+      "code_lines": 59,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/DimThree.lean": {
+      "code_sha256": "0c42a8100b70b6240591f9ea6ef0e3d4fa3182618dcfeb892732b2591d922b60",
+      "code_lines": 381,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/DimTwo.lean": {
+      "code_sha256": "8d4ee20401315c01e11893f305eb7e69ecc23f8a5b400c12f0d80e01598c026b",
+      "code_lines": 62,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Sanity.lean": {
+      "code_sha256": "0a1ec9f34ccc501679c27dcd89e2232ae0410254f91b35014c8fe8c68532c86f",
+      "code_lines": 71,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Verify.lean": {
+      "code_sha256": "5d053bbc41cb423caf9be52ada075b3cdc2dfb9c6968103a1f1cef35a4fe9865",
+      "code_lines": 16,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695",
+    "lakefile.toml": "ef2873a4aca23454d5f39edc60da72c4b4058f77790d6726c11de3f72e3fa0e2"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "IntegralBoxUniqueness.Sanity.sanity_pos_boxV_boxS",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_boxD1_boxD2",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_boxD1_ne_boxD2",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer",
+      "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_halfSurfaceArea",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_boxV_ne_boxS",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box",
+      "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_unsorted_excluded",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_paddedEdge_positions",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_zero_volume",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_paddedEdge_unsorted",
+      "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 6,
+    "negative_tests": 7,
+    "errors": []
+  }
 }

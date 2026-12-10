@@ -15,8 +15,9 @@ public import Mathlib.Tactic.Linarith
 # Dimension Two Uniqueness (`IntegralBoxUniqueness.DimTwo`)
 
 Proves `unique_dim_two`: for every positive integer `n ≥ 1`, the minimum-surface 2-dimensional
-integral rectangle `(d₀, d₁)` with `d₀ ≤ d₁` and `d₀ * d₁ = n` is unique (equation (1.1) of
-Rotgé–Tenenbaum 2026 / Tenenbaum 1976).
+integral rectangle `(d₀, d₁)` with `d₀ ≤ d₁` and `d₀ * d₁ = n` is unique (the uniqueness
+consequence of equation (1.1) in Rotgé–Tenenbaum 2026 / Tenenbaum 1976; the explicit
+divisor characterization is not stated here).
 -/
 
 @[expose] public section

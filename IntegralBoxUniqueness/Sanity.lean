@@ -1,7 +1,17 @@
 /-
+Copyright 2026 The Formal Conjectures Authors.
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Tyler B. Hughes
+Authors: The Formal Conjectures Authors, Tyler B. Hughes
+
+Notice of modifications (Apache License, Version 2.0, Section 4(b)-(c)):
+The five small unit-test statements `sanity_pos_vol4_minimizer`, `sanity_neg_vol4_long_box`,
+`sanity_neg_unsorted_excluded`, `sanity_neg_zero_volume`, and `sanity_pos_halfSurfaceArea_small`
+are adapted from `google-deepmind/formal-conjectures`
+(`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`, commit
+`a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0). Local additions and modifications
+in this file place them under `namespace IntegralBoxUniqueness.Sanity` with explicit
+`Fin` coercions and add the remaining sanity checks and non-vacuity witnesses.
 -/
 module
 

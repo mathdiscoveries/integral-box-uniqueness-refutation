@@ -1,7 +1,20 @@
 /-
+Copyright 2026 The Formal Conjectures Authors.
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Tyler B. Hughes
+Authors: The Formal Conjectures Authors, Tyler B. Hughes
+
+Notice of modifications (Apache License, Version 2.0, Section 4(b)-(c)):
+The four core definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`),
+the statement of `edge_le_volume`, and the uniqueness proposition negated by
+`not_minimum_surface_box_unique` are adapted from `google-deepmind/formal-conjectures`
+(`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`, commit
+`a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0). Local additions and
+modifications in this file place them under `namespace IntegralBoxUniqueness`,
+negate `Arxiv.«2602.02349».minimum_surface_box_unique` as
+`not_minimum_surface_box_unique`, and add the package-specific constants/helpers
+(`boxV`, `boxS`, `boxD1`, `boxD2`, `paddedEdge`) together with the remaining
+compared theorem statements.
 -/
 module
 
@@ -19,8 +32,13 @@ minimum-surface integral boxes $(P_{n,k})$ posed by Jonathan Rotgé and Gérald 
 *On integral boxes of minimal surface*, arXiv:2602.02349v1 (2026) and
 *Journal of Number Theory* 289 (2026), 85–95, Section 1.
 
-All definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`, `boxV`, `boxS`,
-`boxD1`, `boxD2`, `paddedEdge`) are self-contained and match the paper's problem $(P_{n,k})$ verbatim.
+The four problem definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`),
+the statement of `edge_le_volume`, and the uniqueness statement negated by
+`not_minimum_surface_box_unique` are adapted from the upstream Google DeepMind Formal Conjectures
+specification (`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`, commit
+`a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0) encoding problem $(P_{n,k})$.
+The five constants and helpers (`boxV`, `boxS`, `boxD1`, `boxD2`, `paddedEdge`) and the
+remaining compared theorem statements are introduced by this package.
 -/
 
 @[expose] public section

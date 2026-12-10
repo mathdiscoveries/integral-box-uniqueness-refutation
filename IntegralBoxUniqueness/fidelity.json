@@ -3,7 +3,7 @@
   "target": "IntegralBoxUniqueness",
   "spec_module": "Challenge",
   "discipline": "pure-math",
-  "sources_sha256": "f31c82339fcdcd370bcd031ce36ecce605f9cbb4c26f568469004b49162076ad",
+  "sources_sha256": "327a266cad23ff841482cfee4f53d48a2550fc98083b12e1075ea8254247943a",
   "verdict": "PASS",
   "blocking_reds": 0,
   "claims": [
@@ -39,7 +39,7 @@
     },
     {
       "claim_id": "C04",
-      "informal_statement": "In dimension `k = 2`, for every positive integer volume `n >= 1`, there exists a unique sorted pair of positive integer edges of product `n` minimizing the perimeter (equivalently `halfSurfaceArea`), recovering equation (1.1) of Rotgé and Tenenbaum (2026).",
+      "informal_statement": "In dimension `k = 2`, for every positive integer volume `n >= 1`, there exists a unique sorted pair of positive integer edges of product `n` minimizing the perimeter (equivalently `halfSurfaceArea`), recovering the uniqueness consequence of equation (1.1) of Rotgé and Tenenbaum (2026).",
       "lean_theorem": "IntegralBoxUniqueness.unique_dim_two",
       "lean_statement_sha256": "daeadb7d3604bb0da9940e71afcc6d2f28b02df08b7432878a4172886f43298a",
       "fidelity": "exact",
@@ -102,112 +102,113 @@
     {
       "kind": "division_operator",
       "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
-      "justification": "The positive-edge conjunct of IsAdmissible gives 0 < (d i : ℕ) for every i, hence a nonzero rational denominator after casting. Both operands of division are rational and the quotient is exact. The empty sum introduces no division."
+      "justification": "Division is in ℚ. Each finite coordinate is read in ℕ, then cast to ℚ. Admissibility makes every denominator positive. Multiplying by that edge recovers n from the omitted-edge product, so field division gives the stated identity."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
-      "justification": "The outer hypothesis 4 ≤ k implies 1 ≤ k − 3 and (k − 3) + 3 = k in ℕ. The exponent equals the positive number of inserted entries for both witnesses and every tuple classified at that volume."
+      "justification": "The exponent k − 3 is natural subtraction under 4 ≤ k. It equals the ordinary difference and counts at least one inserted edge, including exactly one when k = 4."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "IntegralBoxUniqueness.SideTuple",
       "discipline": "pure-math",
-      "canonical_reference": "Both Rotgé–Tenenbaum versions, §2, E_n. Frozen target lines 45–46 and 69–75.",
+      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "Coordinates range from 0 through n. Positivity and exact product imply every intended coordinate is representable (C06). Zero is removed by admissibility."
+      "notes": "A function from Fin k to Fin (n + 1) has k indexed entries between 0 and n inclusive. Admissibility supplies positivity. C06 shows that every positive factor of a tuple of product n fits this bound."
     },
     {
       "decl": "IntegralBoxUniqueness.halfSurfaceArea",
       "discipline": "pure-math",
-      "canonical_reference": "Both versions, §1, surface formula preceding (P_n,k). Frozen target lines 48–50.",
+      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "The natural sum omits precisely one index per product. Doubling gives full surface. On an admissible tuple the value equals n times the rational reciprocal sum."
+      "notes": "For each index i, the product omits exactly the edge at i. The natural-number sum counts one facet from each opposite pair and equals half the surface in the paper."
     },
     {
       "decl": "IntegralBoxUniqueness.IsAdmissible",
       "discipline": "pure-math",
-      "canonical_reference": "Both versions, §1, (P_n,k), and §2, E_n. Frozen target lines 52–54.",
+      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "Pointwise positivity, weak monotonicity and exact natural product characterize the sorted feasible set, including repeated edges."
+      "notes": "Every edge is positive, the entries are nondecreasing, and their product equals n. Equal edges are allowed. Sorting gives one representative per permutation class."
     },
     {
       "decl": "IntegralBoxUniqueness.IsMinimizer",
       "discipline": "pure-math",
-      "canonical_reference": "Both versions, §1, (P_n,k), and §2, the preorder on E_n. Frozen target lines 60–63.",
+      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "Admissibility of the candidate and comparison by ≤ with every admissible tuple at fixed n and k characterize global minimality and allow ties."
+      "notes": "The tuple must itself be admissible. Its half-surface is at most that of every admissible tuple of the same volume and dimension. The weak inequality permits ties."
     },
     {
       "decl": "IntegralBoxUniqueness.boxV",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger, C02 and C08, explicit volume.",
+      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "The natural literal equals 136541609120. It fixes the catalog example without limiting the general volume quantifier."
+      "notes": "The natural number 136541609120 is the product of the entries of each named triple."
     },
     {
       "decl": "IntegralBoxUniqueness.boxS",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger, C02 and C07, specified half-surface.",
+      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "The natural literal equals 81424988. Optimality is asserted by theorems separately from the definition."
+      "notes": "The natural number 81424988 is the sum of pairwise edge products for each named triple. Minimality is asserted separately in C02."
     },
     {
       "decl": "IntegralBoxUniqueness.boxD1",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger, C02 and C08, first named triple.",
+      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "The three finite entries represent exactly 3838, 5656 and 6290, all strictly below boxV + 1. Their product is boxV and their half-surface is boxS."
+      "notes": "The entries in index order are 3838, 5656, 6290. They are positive, sorted, below boxV + 1, and have product boxV."
     },
     {
       "decl": "IntegralBoxUniqueness.boxD2",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger, C02 and C08, second named triple.",
+      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "The three finite entries represent exactly 4040, 4921 and 6868, all strictly below boxV + 1. Their product is boxV and their half-surface is boxS."
+      "notes": "The entries in index order are 4040, 4921, 6868. They are positive, sorted, below boxV + 1, and have product boxV. The first coordinate distinguishes this triple from boxD1."
     },
     {
       "decl": "IntegralBoxUniqueness.paddedEdge",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger, C09, insertion into each sorted triple. Challenge lines 62–72.",
+      "canonical_reference": "Challenge.lean and the informal claim ledger, C09.",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
       "fidelity": "exact",
-      "notes": "For m = k − 3 ≥ 1, the four branches insert m copies starting at index 0, 1, 2 or 3 in the ordered triple. Ties preserve the sequence of values. C09 supplies sorted triples, k ≥ 4 and indices in Fin k. Total values at other natural inputs impose no restrictions on its quantifiers."
+      "notes": "For a ≤ b ≤ c, k ≥ 4 and i < k, the four branches place k − 3 copies of p before a, between a and b, between b and c, or after c. Ties leave the same sorted multiset. C09 supplies sorted triples and indexes only with Fin k."
     }
   ],
   "external_hypotheses": [],
   "scope": {
-    "summary": "Statement fidelity was verified for 9 of 9 catalog claims (7 main and 2 supporting). The audit reviewed 9 definitions, completed 9 domain-model checks and 2 footgun sign-offs, and identified 6 non-vacuity witnesses within 19 sanity checks. Verify lists 14 explicitly listed public theorems and lemmas.",
+    "summary": "All nine claims, including seven main results and two supporting lemmas, match their Lean propositions. The nine definitions preserve the mathematical domain and objective.",
     "disclosures": [
-      "The two supplied PDFs, frozen target, and claim catalog were compared against the formal specification and statement-fidelity packet; intermediate reading and back-translation transcripts are retained in the research catalog rather than shipped in the standalone reader export.",
-      "The automated fidelity assessment inspected the supplied source texts without running a Lean build; full mechanical kernel verification is recorded separately in IntegralBoxUniqueness/receipt.json and IntegralBoxUniqueness/axioms.out."
+      "This statement-fidelity assessment did not execute a Lean build. Mechanical kernel verification is recorded separately in IntegralBoxUniqueness/receipt.json and IntegralBoxUniqueness/axioms.out.",
+      "C04 covers the uniqueness consequence of equation (1.1). The extremal-divisor formulas are outside its scope.",
+      "The source-collection identifier is supplied. The canonical JSON digest of the theorem data, its nine statement digests, and the file digests for the back-translation and first reading were independently reproduced."
     ]
   }
 }
