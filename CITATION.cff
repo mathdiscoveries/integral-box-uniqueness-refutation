@@ -25,3 +25,4 @@ keywords:
   - "number theory"
   - "Lean 4"
   - "formal verification"
+repository-code: "https://github.com/mathdiscoveries/integral-box-uniqueness-refutation"
