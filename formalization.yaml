@@ -104,14 +104,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build and Verify.lean axiom checks); the first entry in models authored the Challenge.lean specification and pure-kernel Lean 4 proofs, while the second entry performed the independent statement-fidelity back-translation and audit; raw session transcripts remain unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build and Verify.lean axiom checks); raw session transcripts and per-step model-role logs remain unrecorded in the standalone reader archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and ephemeral cloud build"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; AI systems carried out counterexample discovery, Lean 4 formalization, and independent statement-fidelity checks."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; AI systems carried out counterexample discovery, Lean 4 formalization, and automated statement-fidelity checks."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems (specification and proofs authored by the first recorded model, independent statement-fidelity back-translation and audit by the second recorded model)."
+  notes: "Generated and checked by AI systems; raw session transcripts remain unrecorded in the standalone reader archive."
 
 fidelity:
   divergences: "The surface objective is stated via halfSurfaceArea (summing all (k-1)-fold edge products over Fin k -> Fin (n + 1)), which equals half the surface area 2 * halfSurfaceArea and equals n * sum (1 / d_i) in Q for every admissible box (proved as halfSurfaceArea_eq_volume_mul_inv_sum). Every positive factorization of n has edges bounded by n (proved as edge_le_volume). In padded_boxes_minimal_iff_ge_3607, sorted prime-padded k-tuples are indexed by paddedEdge and the exponent k - 3 uses natural-number subtraction guarded by 4 <= k."
@@ -120,7 +120,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Verified by a full-kernel Lean 4.35 build of IntegralBoxUniqueness/Verify.lean (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean, and 9 compared declarations (7 core theorems and 2 supporting propositions) in Solution.lean / comparator.json, with zero sorry outside Challenge.lean's 9 specification placeholders; 19 checks in Sanity.lean, including 6 non-vacuity witnesses). An automated statement-fidelity assessment, recorded in IntegralBoxUniqueness/fidelity.json (full archive at https://mathdiscoveries.org/results/integral-box-uniqueness-refutation), compared all 9 formal declaration statements and shared definitions against the primary-source texts (arXiv:2602.02349v1 and the JNT 289 preprint) using a blind back-translation. No human mathematician has yet refereed the proof."
+  notes: "Verified by a full-kernel Lean 4.35 build of IntegralBoxUniqueness/Verify.lean (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean, and 9 compared declarations (7 core theorems and 2 supporting propositions) in Solution.lean / comparator.json, with zero sorry outside Challenge.lean's 9 specification placeholders; 19 checks in Sanity.lean, including 6 non-vacuity witnesses). An automated statement-fidelity assessment, summarized in IntegralBoxUniqueness/fidelity.json (companion write-up at https://mathdiscoveries.org/results/integral-box-uniqueness-refutation), compared all 9 formal declaration statements and shared definitions against the primary-source texts (arXiv:2602.02349v1 and the JNT 289 preprint). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "IntegralBoxUniqueness"

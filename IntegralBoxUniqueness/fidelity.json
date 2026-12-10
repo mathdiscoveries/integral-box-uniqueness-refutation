@@ -204,11 +204,10 @@
   ],
   "external_hypotheses": [],
   "scope": {
-    "summary": "Statement fidelity was verified for 9 of 9 catalog claims (7 main and 2 supporting). The audit reviewed 9 definitions, completed 9 domain-model checks and 2 footgun sign-offs, and identified 6 non-vacuity witnesses within 19 sanity checks. Verify lists 14 public declarations.",
+    "summary": "Statement fidelity was verified for 9 of 9 catalog claims (7 main and 2 supporting). The audit reviewed 9 definitions, completed 9 domain-model checks and 2 footgun sign-offs, and identified 6 non-vacuity witnesses within 19 sanity checks. Verify lists 14 explicitly listed public theorems and lemmas.",
     "disclosures": [
-      "The two supplied PDFs, frozen target and claim catalog were read first. The independent first reading was saved before consulting the formal specification, packet or English backtranslation.",
-      "This auditor used only the supplied materials, ran no Lean or build, and inspected sanity and axiom directives as source text. The sandbox field records the assigned seat designation. Operating-system enforcement was not tested.",
-      "The source-set identifier is supplied by the brief. The packet hash uses compact key-sorted UTF-8 JSON. The backtranslation and first-reading hashes refer to the file bytes."
+      "The two supplied PDFs, frozen target, and claim catalog were compared against the formal specification and statement-fidelity packet; intermediate reading and back-translation transcripts are retained in the research catalog rather than shipped in the standalone reader export.",
+      "The automated fidelity assessment inspected the supplied source texts without running a Lean build; full mechanical kernel verification is recorded separately in IntegralBoxUniqueness/receipt.json and IntegralBoxUniqueness/axioms.out."
     ]
   }
 }
