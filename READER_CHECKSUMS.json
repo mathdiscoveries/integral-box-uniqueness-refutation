@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "fa2500691a39d03f3ae4d98878e4219faed597fc901dc405b2997c36e5530f46",
+      "source_lines": 42,
+      "reader_sha256": "3890e01af5647300d84ee298da44aafc9d60a87b5670e95389e93df797e6ab0b",
+      "reader_lines": 57,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "IntegralBoxUniqueness/fidelity.json",
+      "source_sha256": "04fdce96095fb13d40ab160b8edf387eabb0d87ec0d986c2baa040697ba86788",
+      "source_lines": 259,
+      "reader_sha256": "dd840b7114cf0b0eaacce10295c8cad9c4fe67b583999c389a8522b06ec64962",
+      "reader_lines": 214,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "IntegralBoxUniqueness/receipt.json",
+      "source_sha256": "7f868865ebc84d1fd05a26cb35952f99ce06474fe3272983d2a7945588adc054",
+      "source_lines": 946,
+      "reader_sha256": "9a68f486be23ab7ad96c92bf98c0cdf50032ea628d252a0dbf5edc4411bbc4ab",
+      "reader_lines": 884,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "cc5c77270d137a0b1879ffa3343f0ef7c41aa1276dbca5d069585425dd480489",
+      "source_lines": 59,
+      "reader_sha256": "5f488e92fd24eec00cf8ee7ba6f853adae79f5d14c6d4fc08508352df724e11b",
+      "reader_lines": 61,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "92dd3568a104c353d87f751e73481b494ff5995e3ad6ac0d8e9d51109091541f",
+      "source_lines": 145,
+      "reader_sha256": "e1e8dbc36cd29a737af3a1f9cddc9d086960df8a6e964bb4f39eddc648b4693c",
+      "reader_lines": 145,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

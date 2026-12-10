@@ -1,0 +1,138 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.IsAdmissible",
+      "type": "{n k : ℕ} → IntegralBoxUniqueness.SideTuple n k → Prop",
+      "value": "fun {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k) =>\n  (∀ (i : Fin k), 0 < ↑(d i)) ∧ Monotone d ∧ ∏ i : Fin k, ↑(d i) = n",
+      "value_typed": "fun {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k) =>\n  (∀ (i : Fin k), 0 < (↑(d i) : ℕ)) ∧ Monotone d ∧ ∏ i : Fin k, (↑(d i) : ℕ) = n"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.IsMinimizer",
+      "type": "{n k : ℕ} → IntegralBoxUniqueness.SideTuple n k → Prop",
+      "value": "fun {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k) =>\n  IntegralBoxUniqueness.IsAdmissible d ∧\n    ∀ (e : IntegralBoxUniqueness.SideTuple n k),\n      IntegralBoxUniqueness.IsAdmissible e →\n        IntegralBoxUniqueness.halfSurfaceArea d ≤ IntegralBoxUniqueness.halfSurfaceArea e"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.SideTuple",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (n k : ℕ) => Fin k → Fin (n + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntegralBoxUniqueness.boxD1.eq_1",
+          "statement": "IntegralBoxUniqueness.boxD1 = ![3838, 5656, 6290]"
+        }
+      ],
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.boxD1",
+      "type": "IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3",
+      "value": "![3838, 5656, 6290]"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.boxD2",
+      "type": "IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3",
+      "value": "![4040, 4921, 6868]"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.boxS",
+      "type": "ℕ",
+      "value": "81424988"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.boxV",
+      "type": "ℕ",
+      "value": "136541609120"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.halfSurfaceArea",
+      "type": "{n k : ℕ} → IntegralBoxUniqueness.SideTuple n k → ℕ",
+      "value": "fun {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k) => ∑ i : Fin k, ∏ j ∈ Finset.univ.erase i, ↑(d j)",
+      "value_typed": "fun {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k) => ∑ i : Fin k, ∏ j ∈ Finset.univ.erase i, (↑(d j) : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "IntegralBoxUniqueness.paddedEdge",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (k p a b c i : ℕ) =>\n  if p ≤ a then if i + 3 < k then p else if i + 3 = k then a else if i + 2 = k then b else c\n  else\n    if p ≤ b then if i = 0 then a else if i + 2 < k then p else if i + 2 = k then b else c\n    else\n      if p ≤ c then if i = 0 then a else if i = 1 then b else if i + 1 < k then p else c\n      else if i = 0 then a else if i = 1 then b else if i = 2 then c else p"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "IntegralBoxUniqueness.counterexample_dim_three",
+      "statement": "IntegralBoxUniqueness.boxD1 ≠ IntegralBoxUniqueness.boxD2 ∧ IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD1 ∧ IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD2 ∧ IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD1 = IntegralBoxUniqueness.boxS ∧ IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD2 = IntegralBoxUniqueness.boxS",
+      "statement_sha256": "83fc4a41c06bd5c50fc3536ed83c0fd13a6dc72ac119b45f929e904b016cc170"
+    },
+    {
+      "name": "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers",
+      "statement": "IntegralBoxUniqueness.boxD1 ≠ IntegralBoxUniqueness.boxD2 ∧ ∀ (d : IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3), IntegralBoxUniqueness.IsMinimizer d ↔ d = IntegralBoxUniqueness.boxD1 ∨ d = IntegralBoxUniqueness.boxD2",
+      "statement_sha256": "f28cc5c1989f843d414206186eec0fde3fb808b41b24208b75f97e8e5fd65b4b"
+    },
+    {
+      "name": "IntegralBoxUniqueness.counterexample_dim_three_prime_scale",
+      "statement": "∀ (q : ℕ), Nat.Prime q → IntegralBoxUniqueness.boxS < q → ∃ (d₁ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * q ^ 3) 3) (d₂ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * q ^ 3) 3), d₁ ≠ d₂ ∧ IntegralBoxUniqueness.IsMinimizer d₁ ∧ IntegralBoxUniqueness.IsMinimizer d₂ ∧ IntegralBoxUniqueness.halfSurfaceArea d₁ = IntegralBoxUniqueness.boxS * q ^ 2",
+      "statement_sha256": "92faadcbab63ad14d99e3f7302893e08c9a30abcb033c36f5087554b1a7b20fb"
+    },
+    {
+      "name": "IntegralBoxUniqueness.edge_le_volume",
+      "statement": "∀ {n k : ℕ} (d : Fin k → ℕ), (∀ (i : Fin k), 0 < d i) → ∏ i : Fin k, d i = n → ∀ (i : Fin k), d i ≤ n",
+      "statement_sha256": "6a46e55178edd386b110f844770ff62d0b70b2ae47d4afdbb07a1b98b0cd908f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+      "statement": "∀ {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k), IntegralBoxUniqueness.IsAdmissible d → ↑(IntegralBoxUniqueness.halfSurfaceArea d) = ↑n * ∑ i : Fin k, 1 / ↑↑(d i)",
+      "statement_sha256": "7858d7f164ba6b3219f3de7b427008e3cf2059fc9fca9f915cec0f3b939a02be",
+      "statement_typed": "∀ {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k), IntegralBoxUniqueness.IsAdmissible d → (↑(IntegralBoxUniqueness.halfSurfaceArea d) : ℚ) = (↑n : ℚ) * ∑ i : Fin k, 1 / (↑(↑(d i) : ℕ) : ℚ)"
+    },
+    {
+      "name": "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many",
+      "statement": "∀ (k : ℕ), 3 ≤ k → ∀ (N : ℕ), ∃ (n : ℕ), N ≤ n ∧ 1 ≤ n ∧ ∃ (d₁ : IntegralBoxUniqueness.SideTuple n k) (d₂ : IntegralBoxUniqueness.SideTuple n k), d₁ ≠ d₂ ∧ IntegralBoxUniqueness.IsMinimizer d₁ ∧ IntegralBoxUniqueness.IsMinimizer d₂",
+      "statement_sha256": "15a6ad82d7ad3849353a6a2ecbd47584ecfd6d56f3e20ac5d5b1998b0b23a92c"
+    },
+    {
+      "name": "IntegralBoxUniqueness.not_minimum_surface_box_unique",
+      "statement": "¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d : IntegralBoxUniqueness.SideTuple n k, IntegralBoxUniqueness.IsMinimizer d",
+      "statement_sha256": "22e14b6934cd5a73c26b443144951f4d26ea9e7f15c2cfc7a05b7ccf138229be"
+    },
+    {
+      "name": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+      "statement": "∀ (k p : ℕ), 4 ≤ k → Nat.Prime p → ∃ (d₁ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k) (d₂ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), (∀ (i : Fin k), ↑(d₁ i) = IntegralBoxUniqueness.paddedEdge k p 3838 5656 6290 ↑i) ∧ (∀ (i : Fin k), ↑(d₂ i) = IntegralBoxUniqueness.paddedEdge k p 4040 4921 6868 ↑i) ∧ d₁ ≠ d₂ ∧ (IntegralBoxUniqueness.IsMinimizer d₁ ↔ 3607 ≤ p) ∧ (IntegralBoxUniqueness.IsMinimizer d₂ ↔ 3607 ≤ p) ∧ (3607 ≤ p → ∀ (d : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), IntegralBoxUniqueness.IsMinimizer d ↔ d = d₁ ∨ d = d₂)",
+      "statement_sha256": "15ac6a108a70a6cc53ba3f9a9b04843ffeed74debfaabb1a9393cd43dd1cd4ad",
+      "statement_typed": "∀ (k p : ℕ), 4 ≤ k → Nat.Prime p → ∃ (d₁ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k) (d₂ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), (∀ (i : Fin k), (↑(d₁ i) : ℕ) = IntegralBoxUniqueness.paddedEdge k p 3838 5656 6290 (↑i : ℕ)) ∧ (∀ (i : Fin k), (↑(d₂ i) : ℕ) = IntegralBoxUniqueness.paddedEdge k p 4040 4921 6868 (↑i : ℕ)) ∧ d₁ ≠ d₂ ∧ (IntegralBoxUniqueness.IsMinimizer d₁ ↔ 3607 ≤ p) ∧ (IntegralBoxUniqueness.IsMinimizer d₂ ↔ 3607 ≤ p) ∧ (3607 ≤ p → ∀ (d : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), IntegralBoxUniqueness.IsMinimizer d ↔ d = d₁ ∨ d = d₂)"
+    },
+    {
+      "name": "IntegralBoxUniqueness.unique_dim_two",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∃! d : IntegralBoxUniqueness.SideTuple n 2, IntegralBoxUniqueness.IsMinimizer d",
+      "statement_sha256": "daeadb7d3604bb0da9940e71afcc6d2f28b02df08b7432878a4172886f43298a"
+    }
+  ]
+}

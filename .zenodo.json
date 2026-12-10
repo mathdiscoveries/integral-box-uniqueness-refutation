@@ -1,0 +1,57 @@
+{
+  "title": "IntegralBoxUniqueness: Pure-Kernel Lean 4 Disproof of Uniqueness of Minimum-Surface Integral Boxes",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "description": "Pure-kernel Lean 4 (v4.35.0) formalization disproving the uniqueness question for minimum-surface integral boxes posed by Rotge and Tenenbaum (arXiv:2602.02349; Journal of Number Theory 289 (2026), 85-95). Certifies that (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two 3-dimensional minimizers at volume 136541609120 with half-surface 81424988, extends non-uniqueness to infinitely many volumes in every dimension k >= 3 (including the sharp prime-padding threshold p >= 3607 for all k >= 4), and proves uniqueness for all n >= 1 at k = 2 (9 of 9 claims verified, zero sorry in Solution.lean and audited library declarations, standard axioms only). Generated and checked by AI systems; no human mathematician has yet refereed the proof.",
+  "keywords": [
+    "integral boxes",
+    "minimal surface area",
+    "localized divisors",
+    "number theory",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2602.02349",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1112/jlms/s2-14.3.521",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4007/annals.2008.168.367",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/plms/pdp056",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/jlms/s2-14.3.521",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4007/annals.2008.168.367",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/plms/pdp056",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

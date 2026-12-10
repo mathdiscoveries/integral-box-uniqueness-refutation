@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "target": "IntegralBoxUniqueness",
+  "spec_module": "Challenge",
+  "discipline": "pure-math",
+  "sources_sha256": "f31c82339fcdcd370bcd031ce36ecce605f9cbb4c26f568469004b49162076ad",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "It is false that for every positive integer volume `n >= 1` and every dimension `k >= 2`, there exists a unique sorted tuple of positive integer edge lengths `d` of volume `n` minimizing the box surface area (equivalently `halfSurfaceArea d`).",
+      "lean_theorem": "IntegralBoxUniqueness.not_minimum_surface_box_unique",
+      "lean_statement_sha256": "22e14b6934cd5a73c26b443144951f4d26ea9e7f15c2cfc7a05b7ccf138229be",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "At volume `V = 136541609120` and dimension `k = 3`, the two distinct sorted integer boxes `(3838, 5656, 6290)` and `(4040, 4921, 6868)` both minimize `halfSurfaceArea` among all admissible boxes of volume `V`, each attaining `halfSurfaceArea = 81424988`.",
+      "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three",
+      "lean_statement_sha256": "83fc4a41c06bd5c50fc3536ed83c0fd13a6dc72ac119b45f929e904b016cc170",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "For every dimension `k >= 3` and every threshold `N`, there exists a volume `n >= max(1, N)` admitting two distinct minimum-surface sorted integral boxes in dimension `k`.",
+      "lean_theorem": "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many",
+      "lean_statement_sha256": "15a6ad82d7ad3849353a6a2ecbd47584ecfd6d56f3e20ac5d5b1998b0b23a92c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous"
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "In dimension `k = 2`, for every positive integer volume `n >= 1`, there exists a unique sorted pair of positive integer edges of product `n` minimizing the perimeter (equivalently `halfSurfaceArea`), recovering equation (1.1) of Rotgé and Tenenbaum (2026).",
+      "lean_theorem": "IntegralBoxUniqueness.unique_dim_two",
+      "lean_statement_sha256": "daeadb7d3604bb0da9940e71afcc6d2f28b02df08b7432878a4172886f43298a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous"
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "For every admissible positive integer box `d` of volume `n` in dimension `k`, `halfSurfaceArea d` equals `n * sum_i (1 / d_i)` in `Q`, certifying equivalence with the reciprocal-sum objective of $(P_{n,k})$.",
+      "lean_theorem": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+      "lean_statement_sha256": "7858d7f164ba6b3219f3de7b427008e3cf2059fc9fca9f915cec0f3b939a02be",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous"
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "Every positive integer tuple `d : Fin k -> N` with product `n` satisfies `d i <= n` for every coordinate `i`, justifying the finite domain `SideTuple n k = Fin k -> Fin (n + 1)`.",
+      "lean_theorem": "IntegralBoxUniqueness.edge_le_volume",
+      "lean_statement_sha256": "6a46e55178edd386b110f844770ff62d0b70b2ae47d4afdbb07a1b98b0cd908f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous"
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "For every prime `q > 81424988`, the volume `136541609120 * q^3` in dimension `k = 3` admits two distinct minimum-surface sorted integral boxes attaining `halfSurfaceArea = 81424988 * q^2`.",
+      "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three_prime_scale",
+      "lean_statement_sha256": "92faadcbab63ad14d99e3f7302893e08c9a30abcb033c36f5087554b1a7b20fb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous"
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "At volume `V = 136541609120` and dimension `k = 3`, the sorted integer boxes `(3838, 5656, 6290)` and `(4040, 4921, 6868)` are distinct, and a tuple `d : SideTuple V 3` is a minimum-surface admissible box of volume `V` if and only if `d = (3838, 5656, 6290)` or `d = (4040, 4921, 6868)`.",
+      "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers",
+      "lean_statement_sha256": "f28cc5c1989f843d414206186eec0fde3fb808b41b24208b75f97e8e5fd65b4b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "For every dimension `k >= 4` and every prime `p`, there exist distinct sorted `k`-tuples `d_1` and `d_2` in `SideTuple (136541609120 * p^(k - 3)) k` whose entries match `paddedEdge k p 3838 5656 6290` and `paddedEdge k p 4040 4921 6868` (obtained by inserting `k - 3` copies of `p` in sorted order into `(3838, 5656, 6290)` and `(4040, 4921, 6868)`), each of `d_1` and `d_2` is a minimum-surface admissible box at volume `136541609120 * p^(k - 3)` if and only if `p >= 3607`, and whenever `p >= 3607`, a tuple `d : SideTuple (136541609120 * p^(k - 3)) k` is a minimizer if and only if `d = d_1` or `d = d_2`.",
+      "lean_theorem": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+      "lean_statement_sha256": "15ac6a108a70a6cc53ba3f9a9b04843ffeed74debfaabb1a9393cd43dd1cd4ad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+      "justification": "The positive-edge conjunct of IsAdmissible gives 0 < (d i : ℕ) for every i, hence a nonzero rational denominator after casting. Both operands of division are rational and the quotient is exact. The empty sum introduces no division."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+      "justification": "The outer hypothesis 4 ≤ k implies 1 ≤ k − 3 and (k − 3) + 3 = k in ℕ. The exponent equals the positive number of inserted entries for both witnesses and every tuple classified at that volume."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "IntegralBoxUniqueness.SideTuple",
+      "discipline": "pure-math",
+      "canonical_reference": "Both Rotgé–Tenenbaum versions, §2, E_n. Frozen target lines 45–46 and 69–75.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Coordinates range from 0 through n. Positivity and exact product imply every intended coordinate is representable (C06). Zero is removed by admissibility."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.halfSurfaceArea",
+      "discipline": "pure-math",
+      "canonical_reference": "Both versions, §1, surface formula preceding (P_n,k). Frozen target lines 48–50.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The natural sum omits precisely one index per product. Doubling gives full surface. On an admissible tuple the value equals n times the rational reciprocal sum."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.IsAdmissible",
+      "discipline": "pure-math",
+      "canonical_reference": "Both versions, §1, (P_n,k), and §2, E_n. Frozen target lines 52–54.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Pointwise positivity, weak monotonicity and exact natural product characterize the sorted feasible set, including repeated edges."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.IsMinimizer",
+      "discipline": "pure-math",
+      "canonical_reference": "Both versions, §1, (P_n,k), and §2, the preorder on E_n. Frozen target lines 60–63.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Admissibility of the candidate and comparison by ≤ with every admissible tuple at fixed n and k characterize global minimality and allow ties."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.boxV",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C02 and C08, explicit volume.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The natural literal equals 136541609120. It fixes the catalog example without limiting the general volume quantifier."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.boxS",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C02 and C07, specified half-surface.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The natural literal equals 81424988. Optimality is asserted by theorems separately from the definition."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.boxD1",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C02 and C08, first named triple.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The three finite entries represent exactly 3838, 5656 and 6290, all strictly below boxV + 1. Their product is boxV and their half-surface is boxS."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.boxD2",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C02 and C08, second named triple.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The three finite entries represent exactly 4040, 4921 and 6868, all strictly below boxV + 1. Their product is boxV and their half-surface is boxS."
+    },
+    {
+      "decl": "IntegralBoxUniqueness.paddedEdge",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C09, insertion into each sorted triple. Challenge lines 62–72.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "For m = k − 3 ≥ 1, the four branches insert m copies starting at index 0, 1, 2 or 3 in the ordered triple. Ties preserve the sequence of values. C09 supplies sorted triples, k ≥ 4 and indices in Fin k. Total values at other natural inputs impose no restrictions on its quantifiers."
+    }
+  ],
+  "external_hypotheses": [],
+  "scope": {
+    "summary": "Statement fidelity was verified for 9 of 9 catalog claims (7 main and 2 supporting). The audit reviewed 9 definitions, completed 9 domain-model checks and 2 footgun sign-offs, and identified 6 non-vacuity witnesses within 19 sanity checks. Verify lists 14 public declarations.",
+    "disclosures": [
+      "The two supplied PDFs, frozen target and claim catalog were read first. The independent first reading was saved before consulting the formal specification, packet or English backtranslation.",
+      "This auditor used only the supplied materials, ran no Lean or build, and inspected sanity and axiom directives as source text. The sandbox field records the assigned seat designation. Operating-system enforcement was not tested.",
+      "The source-set identifier is supplied by the brief. The packet hash uses compact key-sorted UTF-8 JSON. The backtranslation and first-reading hashes refer to the file bytes."
+    ]
+  }
+}

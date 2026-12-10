@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "IntegralBoxUniqueness: Pure-Kernel Lean 4 Disproof of Uniqueness of Minimum-Surface Integral Boxes"
+message: "If you use this formalization, please cite it as below."
+type: software
+authors:
+  - given-names: "Tyler B."
+    family-names: "Hughes"
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
+abstract: >-
+  Pure-kernel Lean 4 (v4.35.0) formalization settling the uniqueness question
+  for minimum-surface integral boxes posed by Jonathan Rotge and Gerald
+  Tenenbaum (arXiv:2602.02349; Journal of Number Theory 289 (2026), 85-95):
+  certifies that (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two
+  minimizers at volume 136541609120 in dimension 3, proves infinitely many
+  non-unique volumes exist in every dimension k >= 3 (including the sharp
+  prime-padding threshold p >= 3607 for all k >= 4), and proves uniqueness for
+  all n >= 1 when k = 2. Generated and checked by AI systems; no human
+  mathematician has yet refereed the proof.
+keywords:
+  - "integral boxes"
+  - "minimal surface area"
+  - "localized divisors"
+  - "number theory"
+  - "Lean 4"
+  - "formal verification"

@@ -1,0 +1,16 @@
+'IntegralBoxUniqueness.edge_le_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.unique_dim_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.surface_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.triple_surface_lower_and_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.triple_surface_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.triple_half_boxV_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.surface_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.counterexample_dim_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IntegralBoxUniqueness.not_minimum_surface_box_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.counterexample_dim_three_prime_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.nonunique_all_dims_infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IntegralBoxUniqueness.not_minimum_surface_box_unique",
+    "IntegralBoxUniqueness.counterexample_dim_three",
+    "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many",
+    "IntegralBoxUniqueness.unique_dim_two",
+    "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+    "IntegralBoxUniqueness.edge_le_volume",
+    "IntegralBoxUniqueness.counterexample_dim_three_prime_scale",
+    "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers",
+    "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

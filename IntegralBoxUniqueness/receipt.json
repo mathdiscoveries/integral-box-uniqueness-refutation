@@ -1,0 +1,884 @@
+{
+  "status": "PASS",
+  "verify_file": "IntegralBoxUniqueness/Verify.lean",
+  "declarations_verified": 14,
+  "axioms_stdout_sha256": "459c4fa92079888d9dc1310665903200e1ed625644876a89007e27a78bf50fe7",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 104,
+      "kind": "division_operator",
+      "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+      "snippet": "(halfSurfaceArea d : ℚ) = (n : ℚ) * ∑ i : Fin k, (1 : ℚ) / (d i : ℚ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 133,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+      "snippet": "∃ d₁ d₂ : SideTuple (boxV * p ^ (k - 3)) k,",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 9,
+    "exact_lean_claims": 9,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 9,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "IntegralBoxUniqueness.edge_le_volume": "∀ {n k : Nat} (d : Fin k → Nat),   (∀ (i : Fin k), instLTNat.lt 0 (d i)) → Eq (Finset.univ.prod fun i => d i) n → ∀ (i : Fin k), instLENat.le (d i) n",
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": "∀ {n k : Nat} (d : IntegralBoxUniqueness.SideTuple n k),   IntegralBoxUniqueness.IsAdmissible d →     Eq (IntegralBoxUniqueness.halfSurfaceArea d).cast       (instHMul.hMul n.cast (Finset.univ.sum fun i => instHDiv.hDiv 1 (d i).val.cast))",
+      "IntegralBoxUniqueness.unique_dim_two": "∀ (n : Nat), instLENat.le 1 n → ExistsUnique fun d => IntegralBoxUniqueness.IsMinimizer d",
+      "IntegralBoxUniqueness.surface_three": "∀ {n : Nat} (d : IntegralBoxUniqueness.SideTuple n 3),   Eq (IntegralBoxUniqueness.halfSurfaceArea d)     (instHAdd.hAdd (instHMul.hMul (d 0).val (d 1).val) (instHMul.hMul (instHAdd.hAdd (d 0).val (d 1).val) (d 2).val))",
+      "IntegralBoxUniqueness.triple_surface_lower_and_exact": "∀ {a b c : Nat},   instLTNat.lt 0 a →     instLTNat.lt 0 b →       instLENat.le a b →         instLENat.le b c →           Eq (instHMul.hMul (instHMul.hMul a b) c) IntegralBoxUniqueness.boxV →             And               (instLENat.le IntegralBoxUniqueness.boxS                 (instHAdd.hAdd (instHMul.hMul a b) (instHMul.hMul (instHAdd.hAdd a b) c)))               (Eq (instHAdd.hAdd (instHMul.hMul a b) (instHMul.hMul (instHAdd.hAdd a b) c)) IntegralBoxUniqueness.boxS →                 Or (And (Eq a 3838) (And (Eq b 5656) (Eq c 6290))) (And (Eq a 4040) (And (Eq b 4921) (Eq c 6868))))",
+      "IntegralBoxUniqueness.triple_surface_lower_bound": "∀ {a b c : Nat},   instLTNat.lt 0 a →     instLTNat.lt 0 b →       instLENat.le a b →         instLENat.le b c →           Eq (instHMul.hMul (instHMul.hMul a b) c) IntegralBoxUniqueness.boxV →             instLENat.le IntegralBoxUniqueness.boxS               (instHAdd.hAdd (instHMul.hMul a b) (instHMul.hMul (instHAdd.hAdd a b) c))",
+      "IntegralBoxUniqueness.triple_half_boxV_lower_bound": "∀ {a b c : Nat},   instLTNat.lt 0 a →     instLTNat.lt 0 b →       instLENat.le a b →         instLENat.le b c →           Eq (instHMul.hMul (instHMul.hMul a b) c) (instHDiv.hDiv IntegralBoxUniqueness.boxV 2) →             instLENat.le 50192354 (instHAdd.hAdd (instHMul.hMul a b) (instHMul.hMul (instHAdd.hAdd a b) c))",
+      "IntegralBoxUniqueness.surface_lower_bound": "∀ (d : IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3),   IntegralBoxUniqueness.IsAdmissible d →     instLENat.le IntegralBoxUniqueness.boxS (IntegralBoxUniqueness.halfSurfaceArea d)",
+      "IntegralBoxUniqueness.counterexample_dim_three": "And (Ne IntegralBoxUniqueness.boxD1 IntegralBoxUniqueness.boxD2)   (And (IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD1)     (And (IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD2)       (And (Eq (IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD1) IntegralBoxUniqueness.boxS)         (Eq (IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD2) IntegralBoxUniqueness.boxS))))",
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": "And (Ne IntegralBoxUniqueness.boxD1 IntegralBoxUniqueness.boxD2)   (∀ (d : IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3),     Iff (IntegralBoxUniqueness.IsMinimizer d)       (Or (Eq d IntegralBoxUniqueness.boxD1) (Eq d IntegralBoxUniqueness.boxD2)))",
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": "Not   (∀ (n : Nat),     instLENat.le 1 n → ∀ (k : Nat), instLENat.le 2 k → ExistsUnique fun d => IntegralBoxUniqueness.IsMinimizer d)",
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": "∀ (q : Nat),   Nat.Prime q →     instLTNat.lt IntegralBoxUniqueness.boxS q →       Exists fun d₁ =>         Exists fun d₂ =>           And (Ne d₁ d₂)             (And (IntegralBoxUniqueness.IsMinimizer d₁)               (And (IntegralBoxUniqueness.IsMinimizer d₂)                 (Eq (IntegralBoxUniqueness.halfSurfaceArea d₁)                   (instHMul.hMul IntegralBoxUniqueness.boxS (instHPow.hPow q 2)))))",
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "∀ (k : Nat),   instLENat.le 3 k →     ∀ (N : Nat),       Exists fun n =>         And (instLENat.le N n)           (And (instLENat.le 1 n)             (Exists fun d₁ =>               Exists fun d₂ =>                 And (Ne d₁ d₂) (And (IntegralBoxUniqueness.IsMinimizer d₁) (IntegralBoxUniqueness.IsMinimizer d₂))))",
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "∀ (k p : Nat),   instLENat.le 4 k →     Nat.Prime p →       Exists fun d₁ =>         Exists fun d₂ =>           And (∀ (i : Fin k), Eq (d₁ i).val (IntegralBoxUniqueness.paddedEdge k p 3838 5656 6290 i.val))             (And (∀ (i : Fin k), Eq (d₂ i).val (IntegralBoxUniqueness.paddedEdge k p 4040 4921 6868 i.val))               (And (Ne d₁ d₂)                 (And (Iff (IntegralBoxUniqueness.IsMinimizer d₁) (instLENat.le 3607 p))                   (And (Iff (IntegralBoxUniqueness.IsMinimizer d₂) (instLENat.le 3607 p))                     (instLENat.le 3607 p →                       ∀                         (d :                           IntegralBoxUniqueness.SideTuple                             (instHMul.hMul IntegralBoxUniqueness.boxV (instHPow.hPow p (instHSub.hSub k 3))) k),                         Iff (IntegralBoxUniqueness.IsMinimizer d) (Or (Eq d d₁) (Eq d d₂)))))))"
+    },
+    "trusted_definition_surface": [
+      "IntegralBoxUniqueness.IsAdmissible (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.IsMinimizer (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.boxD1 (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.boxD1._proof_1 (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.boxD2 (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.boxS (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.boxV (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.halfSurfaceArea (IntegralBoxUniqueness.Defs)",
+      "IntegralBoxUniqueness.paddedEdge (IntegralBoxUniqueness.Defs)"
+    ],
+    "custom_definition_count": 10,
+    "spec_comparator_checked": 18,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": "¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d : IntegralBoxUniqueness.SideTuple n k, IntegralBoxUniqueness.IsMinimizer d",
+      "IntegralBoxUniqueness.counterexample_dim_three": "IntegralBoxUniqueness.boxD1 ≠ IntegralBoxUniqueness.boxD2 ∧ IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD1 ∧ IntegralBoxUniqueness.IsMinimizer IntegralBoxUniqueness.boxD2 ∧ IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD1 = IntegralBoxUniqueness.boxS ∧ IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD2 = IntegralBoxUniqueness.boxS",
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "∀ (k : ℕ), 3 ≤ k → ∀ (N : ℕ), ∃ (n : ℕ), N ≤ n ∧ 1 ≤ n ∧ ∃ (d₁ : IntegralBoxUniqueness.SideTuple n k) (d₂ : IntegralBoxUniqueness.SideTuple n k), d₁ ≠ d₂ ∧ IntegralBoxUniqueness.IsMinimizer d₁ ∧ IntegralBoxUniqueness.IsMinimizer d₂",
+      "IntegralBoxUniqueness.unique_dim_two": "∀ (n : ℕ), 1 ≤ n → ∃! d : IntegralBoxUniqueness.SideTuple n 2, IntegralBoxUniqueness.IsMinimizer d",
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": "∀ {n k : ℕ} (d : IntegralBoxUniqueness.SideTuple n k), IntegralBoxUniqueness.IsAdmissible d → ↑(IntegralBoxUniqueness.halfSurfaceArea d) = ↑n * ∑ i : Fin k, 1 / ↑↑(d i)",
+      "IntegralBoxUniqueness.edge_le_volume": "∀ {n k : ℕ} (d : Fin k → ℕ), (∀ (i : Fin k), 0 < d i) → ∏ i : Fin k, d i = n → ∀ (i : Fin k), d i ≤ n",
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": "∀ (q : ℕ), Nat.Prime q → IntegralBoxUniqueness.boxS < q → ∃ (d₁ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * q ^ 3) 3) (d₂ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * q ^ 3) 3), d₁ ≠ d₂ ∧ IntegralBoxUniqueness.IsMinimizer d₁ ∧ IntegralBoxUniqueness.IsMinimizer d₂ ∧ IntegralBoxUniqueness.halfSurfaceArea d₁ = IntegralBoxUniqueness.boxS * q ^ 2",
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": "IntegralBoxUniqueness.boxD1 ≠ IntegralBoxUniqueness.boxD2 ∧ ∀ (d : IntegralBoxUniqueness.SideTuple IntegralBoxUniqueness.boxV 3), IntegralBoxUniqueness.IsMinimizer d ↔ d = IntegralBoxUniqueness.boxD1 ∨ d = IntegralBoxUniqueness.boxD2",
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "∀ (k p : ℕ), 4 ≤ k → Nat.Prime p → ∃ (d₁ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k) (d₂ : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), (∀ (i : Fin k), ↑(d₁ i) = IntegralBoxUniqueness.paddedEdge k p 3838 5656 6290 ↑i) ∧ (∀ (i : Fin k), ↑(d₂ i) = IntegralBoxUniqueness.paddedEdge k p 4040 4921 6868 ↑i) ∧ d₁ ≠ d₂ ∧ (IntegralBoxUniqueness.IsMinimizer d₁ ↔ 3607 ≤ p) ∧ (IntegralBoxUniqueness.IsMinimizer d₂ ↔ 3607 ≤ p) ∧ (3607 ≤ p → ∀ (d : IntegralBoxUniqueness.SideTuple (IntegralBoxUniqueness.boxV * p ^ (k - 3)) k), IntegralBoxUniqueness.IsMinimizer d ↔ d = d₁ ∨ d = d₂)"
+    },
+    "statement_sha256": {
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": "22e14b6934cd5a73c26b443144951f4d26ea9e7f15c2cfc7a05b7ccf138229be",
+      "IntegralBoxUniqueness.counterexample_dim_three": "83fc4a41c06bd5c50fc3536ed83c0fd13a6dc72ac119b45f929e904b016cc170",
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "15a6ad82d7ad3849353a6a2ecbd47584ecfd6d56f3e20ac5d5b1998b0b23a92c",
+      "IntegralBoxUniqueness.unique_dim_two": "daeadb7d3604bb0da9940e71afcc6d2f28b02df08b7432878a4172886f43298a",
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": "7858d7f164ba6b3219f3de7b427008e3cf2059fc9fca9f915cec0f3b939a02be",
+      "IntegralBoxUniqueness.edge_le_volume": "6a46e55178edd386b110f844770ff62d0b70b2ae47d4afdbb07a1b98b0cd908f",
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": "92faadcbab63ad14d99e3f7302893e08c9a30abcb033c36f5087554b1a7b20fb",
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": "f28cc5c1989f843d414206186eec0fde3fb808b41b24208b75f97e8e5fd65b4b",
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "15ac6a108a70a6cc53ba3f9a9b04843ffeed74debfaabb1a9393cd43dd1cd4ad"
+    },
+    "binders": {
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": 0,
+      "IntegralBoxUniqueness.counterexample_dim_three": 0,
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": 3,
+      "IntegralBoxUniqueness.unique_dim_two": 2,
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": 4,
+      "IntegralBoxUniqueness.edge_le_volume": 6,
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": 3,
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": 0,
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": 4
+    },
+    "nonvacuity": {
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": "True",
+      "IntegralBoxUniqueness.counterexample_dim_three": "True",
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "∃ (k : ℕ) (_ : 3 ≤ k) (N : ℕ), True",
+      "IntegralBoxUniqueness.unique_dim_two": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": "∃ (n : ℕ) (k : ℕ) (d : IntegralBoxUniqueness.SideTuple n k) (_ : IntegralBoxUniqueness.IsAdmissible d), True",
+      "IntegralBoxUniqueness.edge_le_volume": "∃ (n : ℕ) (k : ℕ) (d : Fin k → ℕ) (_ : ∀ (i : Fin k), 0 < d i) (_ : ∏ i : Fin k, d i = n) (i : Fin k), True",
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": "∃ (q : ℕ) (_ : Nat.Prime q) (_ : IntegralBoxUniqueness.boxS < q), True",
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": "True",
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "∃ (k : ℕ) (p : ℕ) (_ : 4 ≤ k) (_ : Nat.Prime p), True"
+    },
+    "witnesses": {
+      "IntegralBoxUniqueness.counterexample_dim_three": [],
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": [],
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": [
+        "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous"
+      ],
+      "IntegralBoxUniqueness.edge_le_volume": [
+        "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous"
+      ],
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": [
+        "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous"
+      ],
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": [
+        "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous"
+      ],
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": [],
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": [
+        "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous"
+      ],
+      "IntegralBoxUniqueness.unique_dim_two": [
+        "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous"
+      ]
+    },
+    "surface": [
+      "IntegralBoxUniqueness.IsMinimizer",
+      "IntegralBoxUniqueness.halfSurfaceArea",
+      "IntegralBoxUniqueness.SideTuple",
+      "IntegralBoxUniqueness.IsAdmissible",
+      "IntegralBoxUniqueness.boxS",
+      "IntegralBoxUniqueness.boxD2",
+      "IntegralBoxUniqueness.boxV",
+      "IntegralBoxUniqueness.boxD1",
+      "IntegralBoxUniqueness.paddedEdge"
+    ],
+    "domain_model_surface": [
+      "IntegralBoxUniqueness.IsMinimizer",
+      "IntegralBoxUniqueness.halfSurfaceArea",
+      "IntegralBoxUniqueness.SideTuple",
+      "IntegralBoxUniqueness.IsAdmissible",
+      "IntegralBoxUniqueness.boxS",
+      "IntegralBoxUniqueness.boxD2",
+      "IntegralBoxUniqueness.boxV",
+      "IntegralBoxUniqueness.boxD1",
+      "IntegralBoxUniqueness.paddedEdge"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.boxV",
+          "IntegralBoxUniqueness.boxS"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_pos_boxV_boxS",
+        "statement": "IntegralBoxUniqueness.boxV = 136541609120 ∧ IntegralBoxUniqueness.boxS = 81424988"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.halfSurfaceArea",
+          "IntegralBoxUniqueness.boxV",
+          "IntegralBoxUniqueness.boxD1",
+          "IntegralBoxUniqueness.boxS",
+          "IntegralBoxUniqueness.boxD2"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_pos_boxD1_boxD2",
+        "statement": "IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD1 = IntegralBoxUniqueness.boxS ∧ IntegralBoxUniqueness.halfSurfaceArea IntegralBoxUniqueness.boxD2 = IntegralBoxUniqueness.boxS"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.SideTuple",
+          "IntegralBoxUniqueness.boxV",
+          "IntegralBoxUniqueness.boxD1",
+          "IntegralBoxUniqueness.boxD2"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_boxD1_ne_boxD2",
+        "statement": "IntegralBoxUniqueness.boxD1 ≠ IntegralBoxUniqueness.boxD2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.halfSurfaceArea",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_1",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_2",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_3",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_4",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_5"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small",
+        "statement": "IntegralBoxUniqueness.halfSurfaceArea ![⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_1⟩, ⟨3, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_2⟩] = 5 ∧ IntegralBoxUniqueness.halfSurfaceArea ![⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_3⟩, ⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_1⟩, ⟨3, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_2⟩] = 11 ∧ IntegralBoxUniqueness.halfSurfaceArea ![⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_4⟩, ⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_4⟩, ⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_4⟩, ⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small._proof_5⟩] = 7"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.IsMinimizer",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer",
+        "statement": "IntegralBoxUniqueness.IsMinimizer ![⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2⟩, ⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2⟩]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : 3 ≤ k) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.halfSurfaceArea"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_halfSurfaceArea",
+        "statement": "IntegralBoxUniqueness.halfSurfaceArea ![2, 3] ≠ 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.boxV",
+          "IntegralBoxUniqueness.boxS"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_boxV_ne_boxS",
+        "statement": "IntegralBoxUniqueness.boxV ≠ IntegralBoxUniqueness.boxS"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.IsAdmissible",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1",
+          "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box._proof_1",
+          "IntegralBoxUniqueness.IsMinimizer"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box",
+        "statement": "IntegralBoxUniqueness.IsAdmissible ![⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨4, IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box._proof_1⟩] ∧ ¬IntegralBoxUniqueness.IsMinimizer ![⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨4, IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box._proof_1⟩]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.SideTuple",
+          "IntegralBoxUniqueness.IsAdmissible"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous",
+        "statement": "∃ (n : ℕ) (k : ℕ) (d : IntegralBoxUniqueness.SideTuple n k) (_ : IntegralBoxUniqueness.IsAdmissible d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous",
+        "statement": "∃ (n : ℕ) (k : ℕ) (d : Fin k → ℕ) (_ : ∀ (i : Fin k), 0 < d i) (_ : ∏ i : Fin k, d i = n) (x : Fin k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.IsAdmissible",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2",
+          "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_unsorted_excluded",
+        "statement": "¬IntegralBoxUniqueness.IsAdmissible ![⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2⟩, ⟨1, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_1⟩, ⟨2, IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer._proof_2⟩]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.paddedEdge"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_pos_paddedEdge_positions",
+        "statement": "(List.ofFn fun (i : Fin 4) => IntegralBoxUniqueness.paddedEdge 4 3607 3838 5656 6290 ↑i) = [3607, 3838, 5656, 6290] ∧ (List.ofFn fun (i : Fin 4) => IntegralBoxUniqueness.paddedEdge 4 4001 3838 5656 6290 ↑i) = [3838, 4001, 5656, 6290] ∧ (List.ofFn fun (i : Fin 4) => IntegralBoxUniqueness.paddedEdge 4 6007 3838 5656 6290 ↑i) = [3838, 5656, 6007, 6290] ∧ (List.ofFn fun (i : Fin 4) => IntegralBoxUniqueness.paddedEdge 4 6869 3838 5656 6290 ↑i) = [3838, 5656, 6290, 6869]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.SideTuple",
+          "IntegralBoxUniqueness.IsAdmissible"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_zero_volume",
+        "statement": "¬∃ (d : IntegralBoxUniqueness.SideTuple 0 3), IntegralBoxUniqueness.IsAdmissible d"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.paddedEdge"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_paddedEdge_unsorted",
+        "statement": "(List.ofFn fun (i : Fin 4) => IntegralBoxUniqueness.paddedEdge 4 3607 3838 5656 6290 ↑i) ≠ [3838, 5656, 6290, 3607]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous",
+        "statement": "∃ (k : ℕ) (p : ℕ) (_ : 4 ≤ k) (_ : Nat.Prime p), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "IntegralBoxUniqueness.boxS"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous",
+        "statement": "∃ (q : ℕ) (_ : Nat.Prime q) (_ : IntegralBoxUniqueness.boxS < q), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "IntegralBoxUniqueness.IsMinimizer"
+        ],
+        "name": "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer",
+        "statement": "¬IntegralBoxUniqueness.IsMinimizer ![1, 1, 4]"
+      }
+    ]
+  },
+  "target": "IntegralBoxUniqueness",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "IntegralBoxUniqueness/Sanity.lean",
+  "source_files": 7,
+  "sources_sha256": "f31c82339fcdcd370bcd031ce36ecce605f9cbb4c26f568469004b49162076ad",
+  "per_file_sha256": {
+    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
+    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
+    "IntegralBoxUniqueness/Defs.lean": "76ea3c8c0a45b558f28c4e310dcb09c382b6f84f90e68dbf57d41c12f1b3eaee",
+    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
+    "IntegralBoxUniqueness/DimTwo.lean": "e0041fe7ef512a9cd09053926b9b14f9960f5205613d8bf772eff04815270572",
+    "IntegralBoxUniqueness/Sanity.lean": "19426ba459833f66f7db119d4d830ff876aabfe2b467c6950d536c5e915406ec",
+    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a"
+  },
+  "inputs_sha256": {
+    "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a",
+    "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
+    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
+    "IntegralBoxUniqueness/Defs.lean": "76ea3c8c0a45b558f28c4e310dcb09c382b6f84f90e68dbf57d41c12f1b3eaee",
+    "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
+    "IntegralBoxUniqueness/DimTwo.lean": "e0041fe7ef512a9cd09053926b9b14f9960f5205613d8bf772eff04815270572",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695"
+  },
+  "per_file_code_signatures": {
+    "IntegralBoxUniqueness.lean": {
+      "code_sha256": "8daccc15821f22d455b5f230dc68e16771bca8373813525d6a8db7531614e792",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/AllDims.lean": {
+      "code_sha256": "9946eef28b1825d67eb939d82a39a0d045302de8e6b2bd68af3b480bb49eba23",
+      "code_lines": 1720,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "mod_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ],
+        [
+          1090,
+          false,
+          "decl_doc"
+        ],
+        [
+          1648,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Defs.lean": {
+      "code_sha256": "e0b700fa2584f9bb58d19cb4c351330e3bb9d907470d0a3a10ef9d3cbcf26f45",
+      "code_lines": 59,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/DimThree.lean": {
+      "code_sha256": "0c42a8100b70b6240591f9ea6ef0e3d4fa3182618dcfeb892732b2591d922b60",
+      "code_lines": 381,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/DimTwo.lean": {
+      "code_sha256": "8d4ee20401315c01e11893f305eb7e69ecc23f8a5b400c12f0d80e01598c026b",
+      "code_lines": 62,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Sanity.lean": {
+      "code_sha256": "0a1ec9f34ccc501679c27dcd89e2232ae0410254f91b35014c8fe8c68532c86f",
+      "code_lines": 71,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "IntegralBoxUniqueness/Verify.lean": {
+      "code_sha256": "5d053bbc41cb423caf9be52ada075b3cdc2dfb9c6968103a1f1cef35a4fe9865",
+      "code_lines": 16,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fbbea0718d8c556e343d5eb6edabe683427c734e4b67d3047cc65de6ae042695",
+    "lakefile.toml": "ef2873a4aca23454d5f39edc60da72c4b4058f77790d6726c11de3f72e3fa0e2"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "IntegralBoxUniqueness.Sanity.sanity_pos_vol4_minimizer",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_vol4_long_box",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_unsorted_excluded",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_zero_volume",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_halfSurfaceArea_small",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_isMinimizer",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_halfSurfaceArea",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_boxV_boxS",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_boxV_ne_boxS",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_boxD1_boxD2",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_boxD1_ne_boxD2",
+      "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous",
+      "IntegralBoxUniqueness.Sanity.sanity_pos_paddedEdge_positions",
+      "IntegralBoxUniqueness.Sanity.sanity_neg_paddedEdge_unsorted",
+      "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 5,
+    "negative_tests": 8,
+    "errors": []
+  },
+  "axioms_out": "IntegralBoxUniqueness/axioms.out"
+}
