@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Disproof of Uniqueness of Minimum-Surface Integral Boxes"
-  description: "Rotge and Tenenbaum (2026) asked whether the minimum-surface k-dimensional integral box of exact volume n is unique for all k >= 2 and n >= 1, recalling Tenenbaum's (1976) result for k = 2 and checking k in {3, 4, 5}, n <= 10^8 numerically. This Lean 4 package with Mathlib proves the sharp dimension dichotomy: unique for every n >= 1 at k = 2, non-unique for infinitely many volumes in every k >= 3. At k = 3 and volume 136541609120, (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two minimizers (half-surface 81424988). Prime-cube scaling lifts this to all primes q > 81424988 at k = 3; for every k >= 4 and prime p, the sorted prime-padded boxes at volume 136541609120 * p^(k - 3) are minimizers (and the unique two) if and only if p >= 3607. All 9 compared declarations (7 core theorems and 2 supporting propositions) use standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
+  name: "Independent Lean 4 Disproof of Uniqueness of Minimum-Surface Integral Boxes"
+  description: "Rotge and Tenenbaum (2026) asked whether minimum-surface k-dimensional integral boxes of exact volume n are unique for k >= 3 (Tenenbaum 1976 proved k = 2; checked n <= 10^8 for k in {3, 4, 5}). Earlier disproofs were posted by Robert Smith (2026-11-29; k = 3 volume 3232819590, with Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; Lean 4.36 deposit). This package gives an independent Lean 4 / Mathlib derivation and formalization at volume 136541609120 (distinct from Smith's 3232819590), where (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two minimizers (half-surface 81424988), lifting via prime-cube scaling (q > 81424988) and the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4, plus k = 2 uniqueness. All 9 compared declarations use standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -34,6 +34,51 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Also published in Journal of Number Theory 289 (2026), 85-95. Section 1 (after eq. (1.1)) leaves uniqueness of the minimizing sorted edge tuple for problem (P_{n,k}) open for k >= 3, reporting numerical tests for k in {3, 4, 5} and n <= 10^8."
+  - title: "Minimum-surface integral boxes are not always unique"
+    authors:
+      - "Robert Smith"
+    id: "https://github.com/robertbsmith/integral-box-uniqueness"
+    type: other
+    location: "https://github.com/robertbsmith/integral-box-uniqueness/tree/cd46b1f1f74798360c37f30d2eee985f9af66460"
+    relationship: background
+    author_endorsement: n/a
+    note: "Earlier disproof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460): smaller 3D counterexample n_0 = 3232819590 = 2 * 3 * 5 * 7^3 * 11 * 13^4 with boxes (1183, 1617, 1690) and (1274, 1365, 1859) (half-surface 6644911), Lean proof of not_minimum_surface_box_unique, interleaving and three-prime uniqueness results in Lean, and C searches reporting no other tie for k = 3, n <= 10^10 (or k <= 27, n <= 10^8). Priority for the 3D disproof belongs to Smith."
+  - title: "Integral boxes of minimal surface are non-unique in every dimension k >= 3, for infinitely many volumes"
+    authors:
+      - "Yi Yu"
+    id: "https://doi.org/10.5281/zenodo.24889582"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24889582"
+    relationship: background
+    author_endorsement: n/a
+    note: "Earlier all-dimension disproof (Zenodo preprint, 2026-12-06; paper.tex read): builds on Smith's n_0 = 3232819590 (giving a hand-checkable proof) and proves prime-padding (nT for prime T > n) and prime-scaling (t^k n for prime t not dividing n at least minimal half-surface) lemmas yielding infinitely many volumes with exactly two minimal k-boxes in every dimension k >= 3."
+  - title: "Kernel-Verified Lean 4.36 Disproof of Rotge & Tenenbaum's Integral Box Uniqueness Conjecture (arXiv:2602.02349)"
+    authors:
+      - "Josh Roberts"
+    id: "https://doi.org/10.5281/zenodo.25026287"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.25026287"
+    relationship: background
+    author_endorsement: n/a
+    note: "Earlier Zenodo deposit (2026-12-09T22:44Z; API metadata and main.tex consulted, full tarball not executed): describes a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique."
+  - title: "Integral-Box Uniqueness at p^a q^b Holds for b <= 4, and for b <= 2k among q^3-Free Boxes"
+    authors:
+      - "Yi Yu"
+    id: "https://doi.org/10.5281/zenodo.24712777"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24712777"
+    relationship: background
+    author_endorsement: n/a
+    note: "Unrefereed Zenodo preprint (2026-12-01; API metadata/abstract only; written proof produced by AI systems, not formalized in Lean): partial positive uniqueness for two-prime volumes p^a q^b with bounded exponent b."
+  - title: "Rotge-Tenenbaum Uniqueness Holds for Volumes With at Most Two Distinct Prime Factors"
+    authors:
+      - "Yi Yu"
+    id: "https://doi.org/10.5281/zenodo.24752193"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24752193"
+    relationship: background
+    author_endorsement: n/a
+    note: "Unrefereed Zenodo preprint (2026-12-02; API metadata/abstract only; written proof produced by AI systems, not formalized in Lean): positive uniqueness for every k >= 2 and every two-prime volume p^a q^b."
   - title: "Sur deux fonctions de diviseurs"
     authors:
       - "Gerald Tenenbaum"
@@ -80,7 +125,7 @@ sources:
     location: "https://oeis.org/A075777"
     relationship: background
     author_endorsement: n/a
-    note: "Contextual OEIS sequence tabulating exact-volume 3D minimum surface areas and documenting greedy-heuristic failures starting at n = 68 and n = 246."
+    note: "Contextual OEIS sequence tabulating exact-volume 3D minimum surface areas and documenting greedy-heuristic failures at example volumes such as n = 68 and n = 246."
   - title: "OEIS A400004: Half the minimum surface area of a rectangular box with positive integer side lengths and volume at least n"
     authors:
       - "OEIS Foundation Inc."
@@ -94,7 +139,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Complete resolution of the Rotge-Tenenbaum (2026) uniqueness question for minimum-surface integral boxes across all dimensions k >= 2: unique for all n >= 1 when k = 2, and non-unique for infinitely many volumes in every dimension k >= 3, including exact minimizer multiplicity 2 at V = 136541609120 and the sharp prime-padding threshold p >= 3607 for all k >= 4. All 9 compared declarations in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."
+  scope: "Independent derivation and pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique for all n >= 1 when k = 2; non-unique for infinitely many volumes in every dimension k >= 3), following earlier disproofs posted by Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; Lean 4.36 deposit). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 compared declarations in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

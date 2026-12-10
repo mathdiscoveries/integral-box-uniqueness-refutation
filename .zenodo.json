@@ -44,6 +44,26 @@
       "scheme": "doi"
     },
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24889582",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25026287",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24712777",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24752193",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1112/jlms/s2-14.3.521",
       "relation": "references",
       "resource_type": "publication-article"
