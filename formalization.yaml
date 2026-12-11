@@ -19,11 +19,11 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25030813"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25030813"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint and archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/integral-box-uniqueness-refutation."
+    note: "Companion preprint and archive (https://mathdiscoveries.org/results/integral-box-uniqueness-refutation). The companion paper states and proves in writing all 9 compared declarations formalized here. Alongside independent proofs of the earlier dimension-3 disproof, all-dimension non-uniqueness, and dimension-2 uniqueness results credited below, the companion preprint separately derives and proves the exact minimizer pair (3838, 5656, 6290) and (4040, 4921, 6868) (half-surface 81424988, exact multiplicity 2) at volume V = 136541609120, its 3D prime-cube scaling family (q > 81424988), and its sharp all-k >= 4 repeated-prime padding cutoff p >= 3607 (exact multiplicity 2, with explicit competitor below 3607). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "On integral boxes of minimal surface"
     authors:
       - "Jonathan Rotge"
@@ -40,27 +40,27 @@ sources:
     id: "https://github.com/robertbsmith/integral-box-uniqueness"
     type: other
     location: "https://github.com/robertbsmith/integral-box-uniqueness/tree/cd46b1f1f74798360c37f30d2eee985f9af66460"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Earlier disproof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460): smaller 3D counterexample n_0 = 3232819590 = 2 * 3 * 5 * 7^3 * 11 * 13^4 with boxes (1183, 1617, 1690) and (1274, 1365, 1859) (half-surface 6644911), Lean proof of not_minimum_surface_box_unique, interleaving and three-prime uniqueness results in Lean, and C searches reporting no other tie for k = 3, n <= 10^10 (or k <= 27, n <= 10^8). Priority for the 3D disproof belongs to Smith."
+    note: "Earlier dimension-3 disproof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460): smaller 3D counterexample n_0 = 3232819590 = 2 * 3 * 5 * 7^3 * 11 * 13^4 with boxes (1183, 1617, 1690) and (1274, 1365, 1859) (half-surface 6644911), Lean proof of not_minimum_surface_box_unique, interleaving and three-prime uniqueness results in Lean, and C searches reporting no other tie for k = 3, n <= 10^10 (or k <= 27, n <= 10^8). Priority for the 3D disproof belongs to Smith; this package independently proves not_minimum_surface_box_unique using the distinct volume V = 136541609120."
   - title: "Integral boxes of minimal surface are non-unique in every dimension k >= 3, for infinitely many volumes"
     authors:
       - "Yi Yu"
     id: "https://doi.org/10.5281/zenodo.24889582"
     type: paper
     location: "https://doi.org/10.5281/zenodo.24889582"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Earlier all-dimension disproof (Zenodo preprint, 2026-12-06; paper.tex read): builds on Smith's n_0 = 3232819590 (giving a hand-checkable proof) and proves prime-padding (nT for prime T > n) and prime-scaling (t^k n for prime t not dividing n at least minimal half-surface) lemmas yielding infinitely many volumes with exactly two minimal k-boxes in every dimension k >= 3."
+    note: "Earlier all-dimension disproof (Zenodo preprint, 2026-12-06; paper.tex read): builds on Smith's n_0 = 3232819590 (giving a hand-checkable proof) and proves prime-padding (nT for prime T > n) and prime-scaling (t^k n for prime t not dividing n at least minimal half-surface) lemmas yielding infinitely many volumes with exactly two minimal k-boxes in every dimension k >= 3. This package independently proves nonunique_all_dims_infinitely_many in Lean 4 using V = 136541609120."
   - title: "Kernel-Verified Lean 4.36 Disproof of Rotge & Tenenbaum's Integral Box Uniqueness Conjecture (arXiv:2602.02349)"
     authors:
       - "Josh Roberts"
     id: "https://doi.org/10.5281/zenodo.25026287"
     type: other
     location: "https://doi.org/10.5281/zenodo.25026287"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Earlier Zenodo deposit (2026-12-09T22:44Z; API metadata and main.tex consulted, full tarball not executed): describes a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique."
+    note: "Earlier Zenodo deposit (2026-12-09T22:44Z; API metadata and main.tex consulted, full tarball not executed): describes a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique. This package independently proves not_minimum_surface_box_unique in Lean 4.35 at volume V = 136541609120."
   - title: "Integral-Box Uniqueness at p^a q^b Holds for b <= 4, and for b <= 2k among q^3-Free Boxes"
     authors:
       - "Yi Yu"
@@ -85,9 +85,9 @@ sources:
     id: "https://doi.org/10.1112/jlms/s2-14.3.521"
     type: paper
     location: "https://doi.org/10.1112/jlms/s2-14.3.521"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "J. London Math. Soc. (2) 14 (1976), 521-526; corrigendum ibid. (2) 17 (1978), 212. Two-dimensional localized divisor background for k = 2 (cited via Rotge and Tenenbaum, 2026, Section 1; this package proves k = 2 uniqueness independently as unique_dim_two)."
+    note: "J. London Math. Soc. (2) 14 (1976), 521-526; corrigendum ibid. (2) 17 (1978), 212. Earlier dimension-2 uniqueness result for localized divisors when k = 2 (cited via Rotge and Tenenbaum, 2026, Section 1); this package independently proves k = 2 uniqueness as unique_dim_two."
   - title: "The distribution of integers with a divisor in a given interval"
     authors:
       - "Kevin Ford"
