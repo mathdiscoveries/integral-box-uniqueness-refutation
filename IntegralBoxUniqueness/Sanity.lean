@@ -11,7 +11,7 @@ are adapted from `google-deepmind/formal-conjectures`
 (`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`, commit
 `a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0). Local additions and modifications
 in this file place them under `namespace IntegralBoxUniqueness.Sanity` with explicit
-`Fin` coercions and add the remaining sanity checks and non-vacuity witnesses.
+`Fin` coercions and add the remaining sanity checks and hypothesis-satisfiability witnesses.
 -/
 module
 
@@ -19,9 +19,9 @@ public import IntegralBoxUniqueness
 public import Mathlib.Tactic.FinCases
 
 /-!
-# Sanity Checks and Non-Vacuity Witnesses (`IntegralBoxUniqueness.Sanity`)
+# Sanity Checks and Hypothesis-Satisfiability Witnesses (`IntegralBoxUniqueness.Sanity`)
 
-Affirmative tests, negative tests, and kernel-bound non-vacuity witnesses for every
+Affirmative tests, negative tests, and kernel-bound hypothesis-satisfiability witnesses for every
 binder-bearing theorem in `Challenge.lean`.
 -/
 
@@ -89,27 +89,27 @@ theorem sanity_neg_boxD1_ne_boxD2 :
     boxD1 ≠ boxD2 := by
   decide +kernel
 
-/-- Non-vacuity witness for `nonunique_all_dims_infinitely_many` (`C03`). -/
+/-- Hypothesis-satisfiability witness for `nonunique_all_dims_infinitely_many` (`C03`). -/
 theorem nonunique_all_dims_infinitely_many_nonvacuous :
     ∃ (k : ℕ) (_ : 3 ≤ k) (_ : ℕ), True :=
   ⟨3, le_rfl, 0, trivial⟩
 
-/-- Non-vacuity witness for `unique_dim_two` (`C04`). -/
+/-- Hypothesis-satisfiability witness for `unique_dim_two` (`C04`). -/
 theorem unique_dim_two_nonvacuous :
     ∃ (n : ℕ) (_ : 1 ≤ n), True :=
   ⟨1, le_rfl, trivial⟩
 
-/-- Non-vacuity witness for `halfSurfaceArea_eq_volume_mul_inv_sum` (`C05`). -/
+/-- Hypothesis-satisfiability witness for `halfSurfaceArea_eq_volume_mul_inv_sum` (`C05`). -/
 theorem halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous :
     ∃ (n k : ℕ) (d : SideTuple n k) (_ : IsAdmissible d), True :=
   ⟨4, 3, ![⟨1, by decide⟩, ⟨2, by decide⟩, ⟨2, by decide⟩], by decide +kernel, trivial⟩
 
-/-- Non-vacuity witness for `edge_le_volume` (`C06`). -/
+/-- Hypothesis-satisfiability witness for `edge_le_volume` (`C06`). -/
 theorem edge_le_volume_nonvacuous :
     ∃ (n k : ℕ) (d : Fin k → ℕ) (_ : ∀ i, 0 < d i) (_ : ∏ i, d i = n) (_ : Fin k), True :=
   ⟨4, 3, ![1, 2, 2], fun i => by fin_cases i <;> decide, by decide, ⟨0, by decide⟩, trivial⟩
 
-/-- Non-vacuity witness for `counterexample_dim_three_prime_scale` (`C07`). -/
+/-- Hypothesis-satisfiability witness for `counterexample_dim_three_prime_scale` (`C07`). -/
 theorem counterexample_dim_three_prime_scale_nonvacuous :
     ∃ (q : ℕ) (_ : q.Prime) (_ : boxS < q), True := by
   obtain ⟨q, hqge, hqp⟩ := Nat.exists_infinite_primes (boxS + 1)
@@ -128,7 +128,7 @@ theorem sanity_neg_paddedEdge_unsorted :
     List.ofFn (fun i : Fin 4 => paddedEdge 4 3607 3838 5656 6290 i) ≠ [3838, 5656, 6290, 3607] := by
   decide
 
-/-- Non-vacuity witness for `padded_boxes_minimal_iff_ge_3607` (`C09`). -/
+/-- Hypothesis-satisfiability witness for `padded_boxes_minimal_iff_ge_3607` (`C09`). -/
 theorem padded_boxes_minimal_iff_ge_3607_nonvacuous :
     ∃ (k p : ℕ) (_ : 4 ≤ k) (_ : p.Prime), True :=
   ⟨4, 2, le_rfl, Nat.prime_two, trivial⟩

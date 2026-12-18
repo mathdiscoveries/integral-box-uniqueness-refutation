@@ -1,5 +1,5 @@
 {
-  "title": "IntegralBoxUniqueness: Pure-Kernel Lean 4 Disproof of Uniqueness of Minimum-Surface Integral Boxes",
+  "title": "Sharp Prime-Padding Cutoff p >= 3607 for Non-Unique Minimum-Surface Integral Boxes in Dimension k >= 4, with a Lean 4 Disproof of Uniqueness",
   "upload_type": "software",
   "license": "Apache-2.0",
   "creators": [
@@ -46,27 +46,27 @@
     {
       "identifier": "https://doi.org/10.5281/zenodo.25030813",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.24889582",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.25026287",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.24712777",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.24752193",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.1112/jlms/s2-14.3.521",

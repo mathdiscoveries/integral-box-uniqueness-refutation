@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "IntegralBoxUniqueness: Pure-Kernel Lean 4 Disproof of Uniqueness of Minimum-Surface Integral Boxes"
+title: "Sharp Prime-Padding Cutoff p >= 3607 for Non-Unique Minimum-Surface Integral Boxes in Dimension k >= 4, with a Lean 4 Disproof of Uniqueness"
 message: "If you use this formalization, please cite it as below."
 type: software
 authors:
@@ -7,6 +7,7 @@ authors:
     family-names: "Hughes"
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
+repository-code: "https://github.com/mathdiscoveries/integral-box-uniqueness-refutation"
 url: "https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
 abstract: >-
   Pure-kernel Lean 4 (v4.35.0) formalization settling the uniqueness question
@@ -25,4 +26,3 @@ keywords:
   - "number theory"
   - "Lean 4"
   - "formal verification"
-repository-code: "https://github.com/mathdiscoveries/integral-box-uniqueness-refutation"

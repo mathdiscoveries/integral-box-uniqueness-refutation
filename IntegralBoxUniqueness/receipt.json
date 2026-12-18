@@ -70,6 +70,7 @@
       "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "∀ (k : Nat),   instLENat.le 3 k →     ∀ (N : Nat),       Exists fun n =>         And (instLENat.le N n)           (And (instLENat.le 1 n)             (Exists fun d₁ =>               Exists fun d₂ =>                 And (Ne d₁ d₂) (And (IntegralBoxUniqueness.IsMinimizer d₁) (IntegralBoxUniqueness.IsMinimizer d₂))))",
       "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "∀ (k p : Nat),   instLENat.le 4 k →     Nat.Prime p →       Exists fun d₁ =>         Exists fun d₂ =>           And (∀ (i : Fin k), Eq (d₁ i).val (IntegralBoxUniqueness.paddedEdge k p 3838 5656 6290 i.val))             (And (∀ (i : Fin k), Eq (d₂ i).val (IntegralBoxUniqueness.paddedEdge k p 4040 4921 6868 i.val))               (And (Ne d₁ d₂)                 (And (Iff (IntegralBoxUniqueness.IsMinimizer d₁) (instLENat.le 3607 p))                   (And (Iff (IntegralBoxUniqueness.IsMinimizer d₂) (instLENat.le 3607 p))                     (instLENat.le 3607 p →                       ∀                         (d :                           IntegralBoxUniqueness.SideTuple                             (instHMul.hMul IntegralBoxUniqueness.boxV (instHPow.hPow p (instHSub.hSub k 3))) k),                         Iff (IntegralBoxUniqueness.IsMinimizer d) (Or (Eq d d₁) (Eq d d₂)))))))"
     },
+    "verify_axiom_queries_count": 14,
     "trusted_definition_surface": [
       "IntegralBoxUniqueness.IsAdmissible (IntegralBoxUniqueness.Defs)",
       "IntegralBoxUniqueness.IsMinimizer (IntegralBoxUniqueness.Defs)",
@@ -84,6 +85,8 @@
     ],
     "custom_definition_count": 10,
     "spec_comparator_checked": 18,
+    "spec_comparator_theorems_checked": 9,
+    "spec_comparator_definitions_checked": 9,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -122,6 +125,17 @@
       "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": 3,
       "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": 0,
       "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": 4
+    },
+    "witness_coverage": {
+      "IntegralBoxUniqueness.not_minimum_surface_box_unique": "inapplicable",
+      "IntegralBoxUniqueness.counterexample_dim_three": "inapplicable",
+      "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many": "required",
+      "IntegralBoxUniqueness.unique_dim_two": "required",
+      "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum": "required",
+      "IntegralBoxUniqueness.edge_le_volume": "required",
+      "IntegralBoxUniqueness.counterexample_dim_three_prime_scale": "required",
+      "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers": "inapplicable",
+      "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607": "required"
     },
     "nonvacuity": {
       "IntegralBoxUniqueness.not_minimum_surface_box_unique": "True",
@@ -486,14 +500,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "IntegralBoxUniqueness/Sanity.lean",
   "source_files": 7,
-  "sources_sha256": "327a266cad23ff841482cfee4f53d48a2550fc98083b12e1075ea8254247943a",
+  "sources_sha256": "90e7db54e6416a66d9ab9804dd79cf4fe4ef2ff1fecfda77dcebd1ae6ebe4b98",
   "per_file_sha256": {
     "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
     "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
     "IntegralBoxUniqueness/Defs.lean": "3d050ac4eca960f466aea504f20c21eac572572ae97ff1fb6a55fcebde9f27f6",
     "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
     "IntegralBoxUniqueness/DimTwo.lean": "e31fa371c499312413af75e5fd27a5e8d25410f6827a137e48bffd158acf8257",
-    "IntegralBoxUniqueness/Sanity.lean": "93906c4475d0e1d7ec5ee78b97b9998780e4fa55b5a15a577bcf7111bbb92929",
+    "IntegralBoxUniqueness/Sanity.lean": "3aea036ebd0218f7a9f624c42bc6201a8a7effa551c93069ae20759eb74a186f",
     "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a"
   },
   "inputs_sha256": {
