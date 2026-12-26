@@ -1,0 +1,632 @@
+{
+  "checks": [
+    {
+      "detail": "RT eq. (2.1), a consequence of RT Lemma 2.1: d_j * P^-(d_h) >= d_h for all j < h in both minimizers",
+      "name": "both_witnesses_satisfy_rt_eq_2_1",
+      "ok": true
+    },
+    {
+      "detail": "9100^2 = 82810000 > 81424988",
+      "name": "cutoff_sq_exceeds_s",
+      "ok": true
+    },
+    {
+      "detail": "Sorted-pair certificate over 141 divisors < 9100 isolates D1 and D2 exactly",
+      "name": "dim3_exact_two_minimizers_sorted_pairs",
+      "ok": true
+    },
+    {
+      "detail": "(S * 3607 + 18 V)^4 < 256 V^3 * 3607^4",
+      "name": "c09_subcase1b_amgm4",
+      "ok": true
+    },
+    {
+      "detail": "All 37 divisors of V in [4, 199] satisfy the 3-variable AM-GM penalty bound at p = 3607",
+      "name": "c09_subcase2c_small_37",
+      "ok": true
+    },
+    {
+      "detail": "(S * 3607 + pen_V(V))^3 < 27 * 200 * V^2 * 3607^3",
+      "name": "c09_subcase2c_uniform_ge_200",
+      "ok": true
+    },
+    {
+      "detail": "k=4 exhaustive check: p=3607 has exact 2 padded minimizers; p=3593 beaten by competitor",
+      "name": "k4_sharp_threshold_verified",
+      "ok": true
+    },
+    {
+      "detail": "0 ties in k=2 (n<=10^4) and k=3 (n<=5*10^4)",
+      "name": "small_n_k2_k3_unique",
+      "ok": true
+    },
+    {
+      "detail": "Exactly 2 minimizers among all 5106 sorted triples of V",
+      "name": "top_two_triples_tied_at_s",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "small_n_k2_max",
+      "note": "input_param:max_order_for_exhaustive_k2_uniqueness_check",
+      "raw": "10000"
+    },
+    {
+      "key": "small_n_k3_max",
+      "note": "input_param:max_order_for_exhaustive_k3_uniqueness_check",
+      "raw": "50000"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "box_full_surface": {
+      "auxiliary": false,
+      "key": "box_full_surface",
+      "note": "",
+      "ratio": null,
+      "raw": "162849976",
+      "tex": "162{,}849{,}976",
+      "word": null
+    },
+    "box_s": {
+      "auxiliary": false,
+      "key": "box_s",
+      "note": "",
+      "ratio": null,
+      "raw": "81424988",
+      "tex": "81{,}424{,}988",
+      "word": null
+    },
+    "box_v": {
+      "auxiliary": false,
+      "key": "box_v",
+      "note": "",
+      "ratio": null,
+      "raw": "136541609120",
+      "tex": "136{,}541{,}609{,}120",
+      "word": null
+    },
+    "comp_a": {
+      "auxiliary": false,
+      "key": "comp_a",
+      "note": "",
+      "ratio": null,
+      "raw": "3838",
+      "tex": "3838",
+      "word": "three thousand eight hundred thirty-eight"
+    },
+    "comp_b": {
+      "auxiliary": false,
+      "key": "comp_b",
+      "note": "",
+      "ratio": null,
+      "raw": "4040",
+      "tex": "4040",
+      "word": "four thousand forty"
+    },
+    "comp_c": {
+      "auxiliary": false,
+      "key": "comp_c",
+      "note": "",
+      "ratio": null,
+      "raw": "4403",
+      "tex": "4403",
+      "word": "four thousand four hundred three"
+    },
+    "cube_half_s": {
+      "auxiliary": false,
+      "key": "cube_half_s",
+      "note": "",
+      "ratio": null,
+      "raw": "79548366.46",
+      "tex": "79,548,366.46",
+      "word": null
+    },
+    "d1_0": {
+      "auxiliary": false,
+      "key": "d1_0",
+      "note": "",
+      "ratio": null,
+      "raw": "3838",
+      "tex": "3838",
+      "word": "three thousand eight hundred thirty-eight"
+    },
+    "d1_1": {
+      "auxiliary": false,
+      "key": "d1_1",
+      "note": "",
+      "ratio": null,
+      "raw": "5656",
+      "tex": "5656",
+      "word": "five thousand six hundred fifty-six"
+    },
+    "d1_2": {
+      "auxiliary": false,
+      "key": "d1_2",
+      "note": "",
+      "ratio": null,
+      "raw": "6290",
+      "tex": "6290",
+      "word": "six thousand two hundred ninety"
+    },
+    "d2_0": {
+      "auxiliary": false,
+      "key": "d2_0",
+      "note": "",
+      "ratio": null,
+      "raw": "4040",
+      "tex": "4040",
+      "word": "four thousand forty"
+    },
+    "d2_1": {
+      "auxiliary": false,
+      "key": "d2_1",
+      "note": "",
+      "ratio": null,
+      "raw": "4921",
+      "tex": "4921",
+      "word": "four thousand nine hundred twenty-one"
+    },
+    "d2_2": {
+      "auxiliary": false,
+      "key": "d2_2",
+      "note": "",
+      "ratio": null,
+      "raw": "6868",
+      "tex": "6868",
+      "word": "six thousand eight hundred sixty-eight"
+    },
+    "divs_4_199_count": {
+      "auxiliary": false,
+      "key": "divs_4_199_count",
+      "note": "",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "excess_over_cube_pct": {
+      "auxiliary": false,
+      "key": "excess_over_cube_pct",
+      "note": "",
+      "ratio": null,
+      "raw": "2.3590949936267878",
+      "tex": "2.36",
+      "word": null
+    },
+    "half_div_cutoff": {
+      "auxiliary": false,
+      "key": "half_div_cutoff",
+      "note": "",
+      "ratio": null,
+      "raw": "7085",
+      "tex": "7085",
+      "word": "seven thousand eighty-five"
+    },
+    "half_div_cutoff_sq": {
+      "auxiliary": false,
+      "key": "half_div_cutoff_sq",
+      "note": "",
+      "ratio": null,
+      "raw": "50197225",
+      "tex": "50{,}197{,}225",
+      "word": null
+    },
+    "half_divs_count": {
+      "auxiliary": false,
+      "key": "half_divs_count",
+      "note": "",
+      "ratio": null,
+      "raw": "121",
+      "tex": "121",
+      "word": "one hundred twenty-one"
+    },
+    "half_divs_max": {
+      "auxiliary": false,
+      "key": "half_divs_max",
+      "note": "",
+      "ratio": null,
+      "raw": "7070",
+      "tex": "7070",
+      "word": "seven thousand seventy"
+    },
+    "half_v": {
+      "auxiliary": false,
+      "key": "half_v",
+      "note": "",
+      "ratio": null,
+      "raw": "68270804560",
+      "tex": "68{,}270{,}804{,}560",
+      "word": null
+    },
+    "half_v_min_s": {
+      "auxiliary": false,
+      "key": "half_v_min_s",
+      "note": "",
+      "ratio": null,
+      "raw": "50192354",
+      "tex": "50{,}192{,}354",
+      "word": null
+    },
+    "k2_ties_found": {
+      "auxiliary": false,
+      "key": "k2_ties_found",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "k3_ties_found": {
+      "auxiliary": false,
+      "key": "k3_ties_found",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "n68_opt_half_s": {
+      "auxiliary": false,
+      "key": "n68_opt_half_s",
+      "note": "",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "omega_v": {
+      "auxiliary": false,
+      "key": "omega_v",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "p4_fail_gap": {
+      "auxiliary": false,
+      "key": "p4_fail_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "148530600",
+      "tex": "148{,}530{,}600",
+      "word": null
+    },
+    "p4_sharp_half_s": {
+      "auxiliary": false,
+      "key": "p4_sharp_half_s",
+      "note": "",
+      "ratio": null,
+      "raw": "430241540836",
+      "tex": "430{,}241{,}540{,}836",
+      "word": null
+    },
+    "p4_sharp_quads": {
+      "auxiliary": false,
+      "key": "p4_sharp_quads",
+      "note": "",
+      "ratio": null,
+      "raw": "96342",
+      "tex": "96{,}342",
+      "word": "ninety-six thousand three hundred forty-two"
+    },
+    "p4_sharp_vol": {
+      "auxiliary": false,
+      "key": "p4_sharp_vol",
+      "note": "",
+      "ratio": null,
+      "raw": "492505584095840",
+      "tex": "492{,}505{,}584{,}095{,}840",
+      "word": null
+    },
+    "p_fail_cutoff": {
+      "auxiliary": false,
+      "key": "p_fail_cutoff",
+      "note": "",
+      "ratio": null,
+      "raw": "3600",
+      "tex": "3600",
+      "word": "three thousand six hundred"
+    },
+    "p_fail_max": {
+      "auxiliary": false,
+      "key": "p_fail_max",
+      "note": "",
+      "ratio": null,
+      "raw": "3593",
+      "tex": "3593",
+      "word": "three thousand five hundred ninety-three"
+    },
+    "p_sharp_cutoff": {
+      "auxiliary": false,
+      "key": "p_sharp_cutoff",
+      "note": "",
+      "ratio": null,
+      "raw": "3607",
+      "tex": "3607",
+      "word": "three thousand six hundred seven"
+    },
+    "pen_box_v": {
+      "auxiliary": false,
+      "key": "pen_box_v",
+      "note": "",
+      "ratio": null,
+      "raw": "1228718652816",
+      "tex": "1{,}228{,}718{,}652{,}816",
+      "word": null
+    },
+    "q_min_3d": {
+      "auxiliary": false,
+      "key": "q_min_3d",
+      "note": "",
+      "ratio": null,
+      "raw": "81424997",
+      "tex": "81{,}424{,}997",
+      "word": null
+    },
+    "r3_a": {
+      "auxiliary": false,
+      "key": "r3_a",
+      "note": "",
+      "ratio": null,
+      "raw": "3737",
+      "tex": "3737",
+      "word": "three thousand seven hundred thirty-seven"
+    },
+    "r3_b": {
+      "auxiliary": false,
+      "key": "r3_b",
+      "note": "",
+      "ratio": null,
+      "raw": "5656",
+      "tex": "5656",
+      "word": "five thousand six hundred fifty-six"
+    },
+    "r3_c": {
+      "auxiliary": false,
+      "key": "r3_c",
+      "note": "",
+      "ratio": null,
+      "raw": "6460",
+      "tex": "6460",
+      "word": "six thousand four hundred sixty"
+    },
+    "r4_a": {
+      "auxiliary": false,
+      "key": "r4_a",
+      "note": "",
+      "ratio": null,
+      "raw": "3838",
+      "tex": "3838",
+      "word": "three thousand eight hundred thirty-eight"
+    },
+    "r4_b": {
+      "auxiliary": false,
+      "key": "r4_b",
+      "note": "",
+      "ratio": null,
+      "raw": "5180",
+      "tex": "5180",
+      "word": "five thousand one hundred eighty"
+    },
+    "r4_c": {
+      "auxiliary": false,
+      "key": "r4_c",
+      "note": "",
+      "ratio": null,
+      "raw": "6868",
+      "tex": "6868",
+      "word": "six thousand eight hundred sixty-eight"
+    },
+    "r4_gap": {
+      "auxiliary": false,
+      "key": "r4_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "391476",
+      "tex": "391{,}476",
+      "word": "three hundred ninety-one thousand four hundred seventy-six"
+    },
+    "r4_s": {
+      "auxiliary": false,
+      "key": "r4_s",
+      "note": "",
+      "ratio": null,
+      "raw": "81816464",
+      "tex": "81{,}816{,}464",
+      "word": null
+    },
+    "r5_a": {
+      "auxiliary": false,
+      "key": "r5_a",
+      "note": "",
+      "ratio": null,
+      "raw": "3838",
+      "tex": "3838",
+      "word": "three thousand eight hundred thirty-eight"
+    },
+    "r5_b": {
+      "auxiliary": false,
+      "key": "r5_b",
+      "note": "",
+      "ratio": null,
+      "raw": "5032",
+      "tex": "5032",
+      "word": "five thousand thirty-two"
+    },
+    "r5_c": {
+      "auxiliary": false,
+      "key": "r5_c",
+      "note": "",
+      "ratio": null,
+      "raw": "7070",
+      "tex": "7070",
+      "word": "seven thousand seventy"
+    },
+    "r5_gap": {
+      "auxiliary": false,
+      "key": "r5_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "598728",
+      "tex": "598{,}728",
+      "word": "five hundred ninety-eight thousand seven hundred twenty-eight"
+    },
+    "r5_s": {
+      "auxiliary": false,
+      "key": "r5_s",
+      "note": "",
+      "ratio": null,
+      "raw": "82023716",
+      "tex": "82{,}023{,}716",
+      "word": null
+    },
+    "runner_up_gap": {
+      "auxiliary": false,
+      "key": "runner_up_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "390264",
+      "tex": "390{,}264",
+      "word": "three hundred ninety thousand two hundred sixty-four"
+    },
+    "runner_up_s": {
+      "auxiliary": false,
+      "key": "runner_up_s",
+      "note": "",
+      "ratio": null,
+      "raw": "81815252",
+      "tex": "81{,}815{,}252",
+      "word": null
+    },
+    "small_div_cutoff": {
+      "auxiliary": false,
+      "key": "small_div_cutoff",
+      "note": "",
+      "ratio": null,
+      "raw": "9100",
+      "tex": "9100",
+      "word": "nine thousand one hundred"
+    },
+    "small_div_cutoff_sq": {
+      "auxiliary": false,
+      "key": "small_div_cutoff_sq",
+      "note": "",
+      "ratio": null,
+      "raw": "82810000",
+      "tex": "82{,}810{,}000",
+      "word": null
+    },
+    "small_divs_count": {
+      "auxiliary": false,
+      "key": "small_divs_count",
+      "note": "",
+      "ratio": null,
+      "raw": "141",
+      "tex": "141",
+      "word": "one hundred forty-one"
+    },
+    "small_divs_max": {
+      "auxiliary": false,
+      "key": "small_divs_max",
+      "note": "",
+      "ratio": null,
+      "raw": "9044",
+      "tex": "9044",
+      "word": "nine thousand forty-four"
+    },
+    "small_n_k2_max": {
+      "auxiliary": false,
+      "key": "small_n_k2_max",
+      "note": "input_param:max_order_for_exhaustive_k2_uniqueness_check",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "small_n_k3_max": {
+      "auxiliary": false,
+      "key": "small_n_k3_max",
+      "note": "input_param:max_order_for_exhaustive_k3_uniqueness_check",
+      "ratio": null,
+      "raw": "50000",
+      "tex": "50{,}000",
+      "word": "fifty thousand"
+    },
+    "sorted_pair_half_valid": {
+      "auxiliary": false,
+      "key": "sorted_pair_half_valid",
+      "note": "",
+      "ratio": null,
+      "raw": "2574",
+      "tex": "2574",
+      "word": "two thousand five hundred seventy-four"
+    },
+    "sorted_pair_v_total": {
+      "auxiliary": false,
+      "key": "sorted_pair_v_total",
+      "note": "",
+      "ratio": null,
+      "raw": "10011",
+      "tex": "10{,}011",
+      "word": "ten thousand eleven"
+    },
+    "sorted_pair_v_valid": {
+      "auxiliary": false,
+      "key": "sorted_pair_v_valid",
+      "note": "",
+      "ratio": null,
+      "raw": "3609",
+      "tex": "3609",
+      "word": "three thousand six hundred nine"
+    },
+    "tau_v": {
+      "auxiliary": false,
+      "key": "tau_v",
+      "note": "",
+      "ratio": null,
+      "raw": "576",
+      "tex": "576",
+      "word": "five hundred seventy-six"
+    },
+    "total_sorted_triples": {
+      "auxiliary": false,
+      "key": "total_sorted_triples",
+      "note": "",
+      "ratio": null,
+      "raw": "5106",
+      "tex": "5106",
+      "word": "five thousand one hundred six"
+    },
+    "twice_half_v_min_s": {
+      "auxiliary": false,
+      "key": "twice_half_v_min_s",
+      "note": "",
+      "ratio": null,
+      "raw": "100384708",
+      "tex": "100{,}384{,}708",
+      "word": null
+    },
+    "v_cbrt": {
+      "auxiliary": false,
+      "key": "v_cbrt",
+      "note": "",
+      "ratio": null,
+      "raw": "5149.380754651159",
+      "tex": "5,149.38",
+      "word": null
+    },
+    "v_over_1e8": {
+      "auxiliary": false,
+      "key": "v_over_1e8",
+      "note": "",
+      "ratio": null,
+      "raw": "1365.4160912",
+      "tex": "1,365.42",
+      "word": null
+    }
+  }
+}
