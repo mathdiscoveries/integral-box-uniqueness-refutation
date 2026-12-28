@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Sharp Prime-Padding Cutoff p >= 3607 for Non-Unique Minimum-Surface Integral Boxes in Dimension k >= 4, with a Lean 4 Disproof of Uniqueness"
-  description: "Rotge and Tenenbaum (2026) asked whether minimum-surface k-dimensional integral boxes of exact volume n are unique for k >= 3 (Tenenbaum 1976 proved k = 2; checked n <= 10^8 for k in {3, 4, 5}). Earlier disproofs were posted by formal-conjectures PR 8687 (2026-11-29; k = 3, Lean), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; all k >= 3), Julian Mostbauer (2026-12-07; all k >= 3, Lean), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; Lean 4.36 deposit). Adapting the four core problem definitions and target uniqueness statement from google-deepmind/formal-conjectures (Apache-2.0), this package gives an independent Lean 4 / Mathlib derivation and formalization at volume 136541609120 (distinct from Smith's 3232819590), where (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two minimizers (half-surface 81424988), lifting via prime-cube scaling (q > 81424988) and the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4, plus k = 2 uniqueness. All 9 proved declarations use standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
+  description: "Rotge and Tenenbaum (2026) asked whether minimum-surface k-dimensional integral boxes of exact volume n are unique for k >= 3 (Tenenbaum 1976 proved k = 2; checked n <= 10^8 for k in {3, 4, 5}). Earlier disproofs were posted by formal-conjectures PR 8687 (2026-11-29; k = 3, Lean), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; all k >= 3), Julian Mostbauer (2026-12-07; all k >= 3, Lean), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; deposit describing a Lean 4.36 disproof). Adapting the four core problem definitions and target uniqueness statement from google-deepmind/formal-conjectures (Apache-2.0), this package gives an independent Lean 4 / Mathlib derivation and formalization at volume 136541609120 (distinct from Smith's 3232819590), where (3838, 5656, 6290) and (4040, 4921, 6868) are the exact two minimizers (half-surface 81424988), lifting via prime-cube scaling (q > 81424988) and the sharp prime-padding threshold p >= 3607 for all k >= 4, plus k = 2 uniqueness. All 9 proved declarations use standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/integral-box-uniqueness-refutation"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -70,6 +70,15 @@ sources:
     relationship: independently-proves
     author_endorsement: n/a
     note: "Earlier Lean disproof in every dimension k >= 3 (GitHub repository, 2026-12-07). Priority for a Lean disproof in every dimension k >= 3 belongs to Mostbauer; this package independently proves nonunique_all_dims_infinitely_many in Lean 4 using V = 136541609120."
+  - title: "Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes"
+    authors:
+      - "Math Experiments, Experiment 002"
+    id: "https://math-experiments.bernhard.im/experiments/002/"
+    type: other
+    location: "https://math-experiments.bernhard.im/experiments/002/"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Earlier note (2026-12-08; main results read, Lean not run): infinitely many squarefree volumes with exactly two minimal boxes in dimension 3, with lifts to higher dimensions. This package independently proves non-uniqueness at volume V = 136541609120."
   - title: "rotge-tenenbaum-disproof"
     authors:
       - "Josh Roberts"
@@ -78,7 +87,7 @@ sources:
     location: "https://github.com/jrobert1430-cyber/rotge-tenenbaum-disproof"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "GitHub repository (2026-12-09T10:06Z, before Roberts's Zenodo deposit) naming a dimension-3 counterexample volume."
+    note: "GitHub repository (first commit dated 2026-12-09T10:06Z; created on GitHub 2026-12-09T22:45Z) naming a dimension-3 counterexample volume."
   - title: "rotge-tenenbaum-all-k-infinite"
     authors:
       - "Josh Roberts"
@@ -87,7 +96,7 @@ sources:
     location: "https://github.com/jrobert1430-cyber/rotge-tenenbaum-all-k-infinite"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "GitHub repository (2026-12-09T23:57Z) using the same repeated-prime padding."
+    note: "GitHub repository (first commit dated 2026-12-09T23:57Z; created on GitHub 2026-12-11T03:16Z) using the same repeated-prime padding."
   - title: "Kernel-Verified Lean 4.36 Disproof of Rotge & Tenenbaum's Integral Box Uniqueness Conjecture (arXiv:2602.02349)"
     authors:
       - "Josh Roberts"
@@ -176,9 +185,12 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/a61ab09632df039ef8381b6ac8accc5ce4d954d7/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean"
     relationship: adapts
     note: "Earlier Lean 4 problem specification in google-deepmind/formal-conjectures (Copyright 2026 The Formal Conjectures Authors, Apache-2.0, commit a61ab09632df039ef8381b6ac8accc5ce4d954d7). Challenge.lean and IntegralBoxUniqueness/Defs.lean both share its four core definitions (SideTuple, halfSurfaceArea, IsAdmissible, IsMinimizer) and the statement of edge_le_volume, while IntegralBoxUniqueness/Defs.lean alone carries the adapted Decidable instances and adapted proof of edge_le_volume (replacing Finset.single_le_prod' with Finset.single_le_prod). Sanity.lean adapts five of its small unit tests, and not_minimum_surface_box_unique negates its open uniqueness statement Arxiv.«2602.02349».minimum_surface_box_unique, with zero imports of that repository. The package-specific constants and helpers (boxV, boxS, boxD1, boxD2, paddedEdge), the disproof and exact minimizer classification at V = 136541609120, the k = 2 uniqueness proof, the 3D prime-cube scaling theorem, and the sharp all-k >= 4 prime-padding threshold p >= 3607 are added by this package."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8687"
+    relationship: independent
+    note: "Earlier Lean disproof for k = 3 (GitHub user wiseguy325, opened 2026-11-29T17:24:43Z, still open) at the nine-prime volume 351643186705871067273690732127."
   - id: "https://github.com/robertbsmith/integral-box-uniqueness"
     relationship: independent
-    note: "Earlier Lean 4 disproof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460) of not_minimum_surface_box_unique at the smaller 3D volume n_0 = 3232819590, plus interleaving and three-prime uniqueness theorems; our package independently formalizes the distinct volume V = 136541609120 with exact minimizer multiplicity 2, k = 2 uniqueness, prime-cube scaling (q > 81424988), and the sharp all-k >= 4 prime-padding threshold p >= 3607."
+    note: "Earlier Lean 4 proof (2026-11-29, commit cd46b1f1f74798360c37f30d2eee985f9af66460) of not_minimum_surface_box_unique at the smaller 3D volume n_0 = 3232819590, plus interleaving and three-prime uniqueness theorems; our package independently formalizes the distinct volume V = 136541609120 with exact minimizer multiplicity 2, k = 2 uniqueness, prime-cube scaling (q > 81424988), and the sharp all-k >= 4 prime-padding threshold p >= 3607."
   - id: "https://github.com/Julian-Mostbauer/integral-box-uniqueness-4d"
     relationship: independent
     note: "Earlier Lean disproof of minimum-surface box uniqueness in every dimension k >= 3 (Julian Mostbauer, GitHub repository, 2026-12-07); priority for a Lean disproof in every dimension k >= 3 belongs to Mostbauer. Our package independently proves nonunique_all_dims_infinitely_many in Lean 4 using V = 136541609120, together with the sharp all-k >= 4 prime-padding threshold p >= 3607."
@@ -187,7 +199,7 @@ related_formalizations:
     note: "Earlier Zenodo deposit (Josh Roberts, 2026-12-09T22:44Z; API record and main.tex consulted, tarball not executed) describing a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique; our package is an independent Lean 4.35 / Mathlib formalization at explicit volume V = 136541609120 covering k = 2 uniqueness, exact 3D multiplicity 2, prime-cube scaling, and the sharp all-k >= 4 prime-padding cutoff p >= 3607."
 
 status:
-  scope: "Pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique existence for all n >= 1 when k = 2, i.e. the uniqueness consequence of equation (1.1) without stating the explicit divisor formula; non-unique for infinitely many volumes in every dimension k >= 3), adapting the four core problem definitions, Decidable instances, edge_le_volume, five small unit tests, and negated uniqueness target from google-deepmind/formal-conjectures (commit a61ab09632df039ef8381b6ac8accc5ce4d954d7, Apache-2.0, zero imports), and following earlier disproofs posted by formal-conjectures PR 8687 (2026-11-29; k = 3 Lean disproof), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), Julian Mostbauer (2026-12-07; Lean disproof for every k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; Lean 4.36 deposit; GitHub repos rotge-tenenbaum-disproof and rotge-tenenbaum-all-k-infinite). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 declarations listed in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only; declaration alignment between Challenge.lean and Solution.lean is checked locally in IntegralBoxUniqueness/receipt.json, and .github/workflows/palomar-preflight.yml configures full Palomar Comparator preflight. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."
+  scope: "Pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique existence for all n >= 1 when k = 2, i.e. the uniqueness consequence of equation (1.1) without stating the explicit divisor formula; non-unique for infinitely many volumes in every dimension k >= 3), adapting the four core problem definitions, Decidable instances, edge_le_volume, five small unit tests, and negated uniqueness target from google-deepmind/formal-conjectures (commit a61ab09632df039ef8381b6ac8accc5ce4d954d7, Apache-2.0, zero imports), and following earlier disproofs posted by formal-conjectures PR 8687 (2026-11-29; k = 3 Lean disproof), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), Julian Mostbauer (2026-12-07; Lean disproof for every k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; deposit describing a Lean 4.36 disproof; GitHub repos rotge-tenenbaum-disproof and rotge-tenenbaum-all-k-infinite). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 declarations listed in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only; declaration alignment between Challenge.lean and Solution.lean is checked locally in IntegralBoxUniqueness/receipt.json, and .github/workflows/palomar-preflight.yml configures full Palomar Comparator preflight. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

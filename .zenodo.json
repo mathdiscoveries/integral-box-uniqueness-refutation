@@ -44,11 +44,6 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.25030813",
-      "relation": "references",
-      "resource_type": "publication-preprint"
-    },
-    {
       "identifier": "https://doi.org/10.5281/zenodo.24889582",
       "relation": "references",
       "resource_type": "publication-preprint"
