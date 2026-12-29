@@ -31,7 +31,9 @@ public import Mathlib.Tactic.FieldSimp
 The four core definitions (`SideTuple`, `halfSurfaceArea`, `IsAdmissible`, `IsMinimizer`),
 their `Decidable` instances, and `edge_le_volume` are adapted from the upstream Google DeepMind
 Formal Conjectures specification (`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`,
-commit `a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0) and match `Challenge.lean`.
+commit `a61ab09632df039ef8381b6ac8accc5ce4d954d7`, Apache 2.0) and the four definitions and
+statement of `edge_le_volume` match `Challenge.lean`. The two `Decidable` instances are present
+here only.
 This module also introduces the package-specific constants and helpers (`boxV`, `boxS`, `boxD1`,
 `boxD2`, `paddedEdge`) and proves `halfSurfaceArea_eq_volume_mul_inv_sum` certifying the
 equivalence between minimizing `halfSurfaceArea` and minimizing `∑ 1 / d_i` in problem `(P_{n,k})`
@@ -60,8 +62,8 @@ instance {n k : ℕ} (d : SideTuple n k) : Decidable (IsAdmissible d) := by
   unfold IsAdmissible Monotone
   infer_instance
 
-/-- An admissible tuple minimizes `halfSurfaceArea` among all admissible tuples of the same
-volume and dimension. -/
+/-- A tuple is a minimizer if and only if it is admissible and its `halfSurfaceArea` is at most
+that of every admissible tuple of the same volume and dimension. -/
 def IsMinimizer {n k : ℕ} (d : SideTuple n k) : Prop :=
   IsAdmissible d ∧
     ∀ e : SideTuple n k, IsAdmissible e → halfSurfaceArea d ≤ halfSurfaceArea e

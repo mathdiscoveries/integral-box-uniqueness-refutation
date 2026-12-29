@@ -1,213 +1,134 @@
 {
   "schema_version": 2,
   "target": "IntegralBoxUniqueness",
-  "spec_module": "Challenge",
   "discipline": "pure-math",
-  "sources_sha256": "90e7db54e6416a66d9ab9804dd79cf4fe4ef2ff1fecfda77dcebd1ae6ebe4b98",
-  "verdict": "PASS",
-  "blocking_reds": 0,
+  "sources_sha256": "1770473bcff72e2d81235dc2dd8e33b16a0f32bb1838a2c1da18b06fbc48defc",
+  "scope": {
+    "axiom_reports": 14,
+    "compared_theorems": 9,
+    "supporting": 5,
+    "note": "IntegralBoxUniqueness/Verify.lean runs #print axioms on 14 declarations: the 9 library theorems that prove the statements compared in Challenge.lean and 5 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
       "claim_id": "C01",
+      "is_main": true,
       "informal_statement": "It is false that for every positive integer volume `n >= 1` and every dimension `k >= 2`, there exists a unique sorted tuple of positive integer edge lengths `d` of volume `n` minimizing the box surface area (equivalently `halfSurfaceArea d`).",
       "lean_theorem": "IntegralBoxUniqueness.not_minimum_surface_box_unique",
       "lean_statement_sha256": "22e14b6934cd5a73c26b443144951f4d26ea9e7f15c2cfc7a05b7ccf138229be",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The negation covers the whole assertion of unique existence for every n ≥ 1 and k ≥ 2. IsMinimizer compares with every admissible tuple at those parameters. The edge bound preserves the full positive domain. The proof specializes the assertion to boxV and 3, where counterexample_dim_three gives incompatible witnesses."
     },
     {
       "claim_id": "C02",
+      "is_main": true,
       "informal_statement": "At volume `V = 136541609120` and dimension `k = 3`, the two distinct sorted integer boxes `(3838, 5656, 6290)` and `(4040, 4921, 6868)` both minimize `halfSurfaceArea` among all admissible boxes of volume `V`, each attaining `halfSurfaceArea = 81424988`.",
       "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three",
       "lean_statement_sha256": "83fc4a41c06bd5c50fc3536ed83c0fd13a6dc72ac119b45f929e904b016cc170",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "boxV and boxS are 136541609120 and 81424988. The entries of boxD1 and boxD2 are the displayed triples, all within the Fin bound. The conjunction proves distinctness, both minimizer predicates and both area equalities. Each predicate includes positivity, weak ordering, exact product and comparison with all admissible competitors."
     },
     {
       "claim_id": "C03",
+      "is_main": true,
       "informal_statement": "For every dimension `k >= 3` and every threshold `N`, there exists a volume `n >= max(1, N)` admitting two distinct minimum-surface sorted integral boxes in dimension `k`.",
       "lean_theorem": "IntegralBoxUniqueness.nonunique_all_dims_infinitely_many",
       "lean_statement_sha256": "15a6ad82d7ad3849353a6a2ecbd47584ecfd6d56f3e20ac5d5b1998b0b23a92c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.nonunique_all_dims_infinitely_many_nonvacuous",
+      "justification": "For each k ≥ 3 and then every natural N, Lean produces a single n with N ≤ n and 1 ≤ n, equivalent to max(1,N) ≤ n. It supplies distinct minimizers at that same n and k. Scaling handles k = 3 and sufficiently large prime padding handles k ≥ 4. The choice of prime imposes no condition on N."
     },
     {
       "claim_id": "C04",
+      "is_main": true,
       "informal_statement": "In dimension `k = 2`, for every positive integer volume `n >= 1`, there exists a unique sorted pair of positive integer edges of product `n` minimizing the perimeter (equivalently `halfSurfaceArea`), recovering the uniqueness consequence of equation (1.1) of Rotgé and Tenenbaum (2026).",
       "lean_theorem": "IntegralBoxUniqueness.unique_dim_two",
       "lean_statement_sha256": "daeadb7d3604bb0da9940e71afcc6d2f28b02df08b7432878a4172886f43298a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.unique_dim_two_nonvacuous",
+      "justification": "Unique existence ranges over all positive volumes, including 1. In dimension two halfSurfaceArea_two gives the side sum, so doubling gives the perimeter and preserves minimizers. The proof obtains existence from a finite set containing (1,n) and determines the sorted pair from its sum and product. The reference to equation (1.1) identifies the uniqueness consequence. Lean assumes no divisor formula."
     },
     {
       "claim_id": "C05",
+      "is_main": false,
       "informal_statement": "For every admissible positive integer box `d` of volume `n` in dimension `k`, `halfSurfaceArea d` equals `n * sum_i (1 / d_i)` in `Q`, certifying equivalence with the reciprocal-sum objective of $(P_{n,k})$.",
       "lean_theorem": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
       "lean_statement_sha256": "7858d7f164ba6b3219f3de7b427008e3cf2059fc9fca9f915cec0f3b939a02be",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.halfSurfaceArea_eq_volume_mul_inv_sum_nonvacuous",
+      "justification": "The typed statement equates the rational cast of the sum of complementary products to n times the sum of rational reciprocals for every admissible d. Restoring each erased factor gives the volume and positivity permits cancellation. At fixed positive n, multiplication by n and by 2 preserves and reflects order, giving the stated objective equivalence."
     },
     {
       "claim_id": "C06",
+      "is_main": false,
       "informal_statement": "Every positive integer tuple `d : Fin k -> N` with product `n` satisfies `d i <= n` for every coordinate `i`, justifying the finite domain `SideTuple n k = Fin k -> Fin (n + 1)`.",
       "lean_theorem": "IntegralBoxUniqueness.edge_le_volume",
       "lean_statement_sha256": "6a46e55178edd386b110f844770ff62d0b70b2ae47d4afdbb07a1b98b0cd908f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.edge_le_volume_nonvacuous",
+      "justification": "The input is a function Fin k → ℕ with positive values and product n. No sorting or coordinate bound is assumed. Each value is bounded by the whole product because all other factors are at least one. Thus each fits in Fin (n + 1) with its value unchanged."
     },
     {
       "claim_id": "C07",
+      "is_main": true,
       "informal_statement": "For every prime `q > 81424988`, the volume `136541609120 * q^3` in dimension `k = 3` admits two distinct minimum-surface sorted integral boxes attaining `halfSurfaceArea = 81424988 * q^2`.",
       "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three_prime_scale",
       "lean_statement_sha256": "92faadcbab63ad14d99e3f7302893e08c9a30abcb033c36f5087554b1a7b20fb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.counterexample_dim_three_prime_scale_nonvacuous",
+      "justification": "For every prime q strictly above boxS the type supplies distinct minimizers of volume boxV · q³ and gives H(d₁) = boxS · q². Applying each minimizer’s inequality to the other yields H(d₂) = H(d₁) by antisymmetry. The proof also constructs qD₁ and qD₂ and computes both values in hA1 and hA2. The claim requires no classification at scaled volumes."
     },
     {
       "claim_id": "C08",
+      "is_main": true,
       "informal_statement": "At volume `V = 136541609120` and dimension `k = 3`, the sorted integer boxes `(3838, 5656, 6290)` and `(4040, 4921, 6868)` are distinct, and a tuple `d : SideTuple V 3` is a minimum-surface admissible box of volume `V` if and only if `d = (3838, 5656, 6290)` or `d = (4040, 4921, 6868)`.",
       "lean_theorem": "IntegralBoxUniqueness.counterexample_dim_three_exact_minimizers",
       "lean_statement_sha256": "f28cc5c1989f843d414206186eec0fde3fb808b41b24208b75f97e8e5fd65b4b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The statement includes boxD1 ≠ boxD2 and a biconditional for every d in SideTuple boxV 3, including inadmissible inputs. Comparing a minimizer with boxD1 forces area boxS. The equality cases in triple_surface_lower_and_exact give coordinatewise equality with one of the two triples, and counterexample_dim_three supplies the converse."
     },
     {
       "claim_id": "C09",
+      "is_main": true,
       "informal_statement": "For every dimension `k >= 4` and every prime `p`, there exist distinct sorted `k`-tuples `d_1` and `d_2` in `SideTuple (136541609120 * p^(k - 3)) k` whose entries match `paddedEdge k p 3838 5656 6290` and `paddedEdge k p 4040 4921 6868` (obtained by inserting `k - 3` copies of `p` in sorted order into `(3838, 5656, 6290)` and `(4040, 4921, 6868)`), each of `d_1` and `d_2` is a minimum-surface admissible box at volume `136541609120 * p^(k - 3)` if and only if `p >= 3607`, and whenever `p >= 3607`, a tuple `d : SideTuple (136541609120 * p^(k - 3)) k` is a minimizer if and only if `d = d_1` or `d = d_2`.",
       "lean_theorem": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
       "lean_statement_sha256": "15ac6a108a70a6cc53ba3f9a9b04843ffeed74debfaabb1a9393cd43dd1cd4ad",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IntegralBoxUniqueness.Sanity.padded_boxes_minimal_iff_ge_3607_nonvacuous",
+      "justification": "For every k ≥ 4 and prime p, the two coordinate identities on Fin k prescribe the sorted insertions. The proof establishes both products and orders by sortedPadTuple_admissible before testing the cutoff. Distinctness holds throughout. Separate biconditionals exclude each tuple below 3607 and include both at and above it. Exactly in the latter range the final universal biconditional classifies every minimizer."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "IntegralBoxUniqueness.halfSurfaceArea_eq_volume_mul_inv_sum",
-      "justification": "Division is in ℚ. Each finite coordinate is read in ℕ, then cast to ℚ. Admissibility makes every denominator positive. Multiplying by that edge recovers n from the omitted-edge product, so field division gives the stated identity."
+      "kind": "division_operator",
+      "justification": "The typed expression divides in ℚ. IsAdmissible gives 0 < (d i : ℕ) for each index and hpos transfers nonzeroness to ℚ. Lean’s value for division by zero cannot contribute a term. At k = 0 the sum is empty."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "IntegralBoxUniqueness.padded_boxes_minimal_iff_ge_3607",
-      "justification": "The exponent k − 3 is natural subtraction under 4 ≤ k. It equals the ordinary difference and counts at least one inserted edge, including exactly one when k = 4."
+      "kind": "nat_truncating_sub",
+      "justification": "The premise 4 ≤ k ensures k - 3 ≥ 1, so natural subtraction gives the intended number of inserted edges and the intended exponent of p. At k = 4 this is 1, and the auxiliary exponent k - 4 is exactly 0."
     }
   ],
-  "domain_model_checks": [
-    {
-      "decl": "IntegralBoxUniqueness.SideTuple",
-      "discipline": "pure-math",
-      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "A function from Fin k to Fin (n + 1) has k indexed entries between 0 and n inclusive. Admissibility supplies positivity. C06 shows that every positive factor of a tuple of product n fits this bound."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.halfSurfaceArea",
-      "discipline": "pure-math",
-      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "For each index i, the product omits exactly the edge at i. The natural-number sum counts one facet from each opposite pair and equals half the surface in the paper."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.IsAdmissible",
-      "discipline": "pure-math",
-      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Every edge is positive, the entries are nondecreasing, and their product equals n. Equal edges are allowed. Sorting gives one representative per permutation class."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.IsMinimizer",
-      "discipline": "pure-math",
-      "canonical_reference": "Upstream google-deepmind/formal-conjectures specification and arXiv:2602.02349v1, §1.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "The tuple must itself be admissible. Its half-surface is at most that of every admissible tuple of the same volume and dimension. The weak inequality permits ties."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.boxV",
-      "discipline": "pure-math",
-      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "The natural number 136541609120 is the product of the entries of each named triple."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.boxS",
-      "discipline": "pure-math",
-      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "The natural number 81424988 is the sum of pairwise edge products for each named triple. Minimality is asserted separately in C02."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.boxD1",
-      "discipline": "pure-math",
-      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "The entries in index order are 3838, 5656, 6290. They are positive, sorted, below boxV + 1, and have product boxV."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.boxD2",
-      "discipline": "pure-math",
-      "canonical_reference": "Challenge.lean and the informal claim ledger, C02 and C08.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "The entries in index order are 4040, 4921, 6868. They are positive, sorted, below boxV + 1, and have product boxV. The first coordinate distinguishes this triple from boxD1."
-    },
-    {
-      "decl": "IntegralBoxUniqueness.paddedEdge",
-      "discipline": "pure-math",
-      "canonical_reference": "Challenge.lean and the informal claim ledger, C09.",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "For a ≤ b ≤ c, k ≥ 4 and i < k, the four branches place k − 3 copies of p before a, between a and b, between b and c, or after c. Ties leave the same sorted multiset. C09 supplies sorted triples and indexes only with Fin k."
-    }
-  ],
-  "external_hypotheses": [],
-  "scope": {
-    "summary": "All nine claims, including seven main results and two supporting lemmas, match their Lean propositions. The nine definitions preserve the mathematical domain and objective.",
-    "disclosures": [
-      "This statement-fidelity assessment did not execute a Lean build. Mechanical kernel verification is recorded separately in IntegralBoxUniqueness/receipt.json and IntegralBoxUniqueness/axioms.out.",
-      "C04 covers the uniqueness consequence of equation (1.1). The extremal-divisor formulas are outside its scope."
-    ]
-  }
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": []
 }

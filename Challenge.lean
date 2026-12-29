@@ -59,8 +59,8 @@ monotone nondecreasing, and the product of the edges equals `n`. -/
 def IsAdmissible {n k : ℕ} (d : SideTuple n k) : Prop :=
   (∀ i, 0 < (d i : ℕ)) ∧ Monotone d ∧ (∏ i, (d i : ℕ)) = n
 
-/-- An admissible tuple minimizes `halfSurfaceArea` among all admissible tuples of the same
-volume and dimension. -/
+/-- A tuple is a minimizer if and only if it is admissible and its `halfSurfaceArea` is at most
+that of every admissible tuple of the same volume and dimension. -/
 def IsMinimizer {n k : ℕ} (d : SideTuple n k) : Prop :=
   IsAdmissible d ∧
     ∀ e : SideTuple n k, IsAdmissible e → halfSurfaceArea d ≤ halfSurfaceArea e

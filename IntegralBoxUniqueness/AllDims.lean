@@ -258,7 +258,7 @@ private theorem pad_surface_lower_bound {k p : ℕ} (hk : 4 ≤ k) (hp : p.Prime
   have hpow_step : p ^ (k - 3) = p * p ^ (k - 4) := by
     rw [show k - 3 = (k - 4) + 1 by omega, pow_succ']
   have hpow4_pos : 0 < p ^ (k - 4) := pow_pos hppos (k - 4)
-  -- Case 1: Z.card ≥ 4. Some i0 ∈ Z has e i0 = u i0 ≤ 607, so a single facet beats the target.
+  -- Case 1: Z.card ≥ 4. Some i0 ∈ Z has e i0 = u i0 ≤ 607, so a single facet is at least the target.
   by_cases hZ4 : 4 ≤ Z.card
   · have hZne : Z.Nonempty := Finset.card_pos.1 (by omega)
     obtain ⟨i0, hi0Z, hi0min⟩ := Finset.exists_min_image Z u hZne
@@ -423,7 +423,7 @@ private theorem pad_surface_lower_bound {k p : ℕ} (hk : 4 ≤ k) (hp : p.Prime
       unfold halfSurfaceArea
       rw [← Finset.sum_sdiff (Finset.subset_univ Z), hZc_sum, hsumZ_eq, hM1, one_mul, Nat.add_comm]
       exact Nat.add_le_add_left (Nat.mul_le_mul_right _ htriple) _
-    · -- M ≥ 2: by 3-variable AM-GM, M * (ux*uy + uy*uz + uz*ux) > 10^8, beating target directly!
+    · -- M ≥ 2: by 3-variable AM-GM, M * (ux*uy + uy*uz + uz*ux) ≥ 10^8, enough for the target.
       have hM2 : 2 ≤ M := by omega
       have hT_gt : 100000000 ≤ M * (ux * uy + uy * uz + uz * ux) := by
         by_contra! hlt
@@ -627,8 +627,8 @@ private lemma paddedEdge_le_vol {k p a b c : ℕ} (hk : 4 ≤ k) (hp : 1 ≤ p)
   unfold paddedEdge
   split_ifs <;> nlinarith
 
-/-- Sorted `k`-tuple obtained by inserting `k - 3` copies of `p` into `(a, b, c)` in
-`SideTuple (boxV * p^(k - 3)) k`. -/
+/-- For `a ≤ b ≤ c`, the sorted `k`-tuple obtained by inserting `k - 3` copies of `p` into
+`(a, b, c)` in `SideTuple (boxV * p^(k - 3)) k`. -/
 private def sortedPadTuple {k p : ℕ} (hk : 4 ≤ k) (hp : 1 ≤ p)
     (a b c : ℕ) (ha : a ≤ boxV) (hb : b ≤ boxV) (hc : c ≤ boxV) :
     SideTuple (boxV * p ^ (k - 3)) k := fun i =>
@@ -1169,8 +1169,8 @@ private lemma case2b_margin_lt {T p : ℕ} (hT : 100384708 ≤ T) (hp : 3607 ≤
   nlinarith
 
 set_option maxHeartbeats 800000 in
-/-- Sharp lower bound and exact minimizer classification for `boxV * p^(k - 3)` when `k ≥ 4` and
-`p ≥ 3607` is prime. -/
+/-- For `k ≥ 4` and prime `p ≥ 3607`, every admissible box of volume `boxV * p^(k - 3)` satisfies
+the sharp lower bound, with equality possible only for the two named padded tuples. -/
 private theorem pad_surface_sharp_bound {k p : ℕ} (hk : 4 ≤ k) (hp : p.Prime)
     (hp3607 : 3607 ≤ p)
     (e : SideTuple (boxV * p ^ (k - 3)) k) (he : IsAdmissible e) :
@@ -1541,7 +1541,7 @@ private theorem pad_surface_sharp_bound {k p : ℕ} (hk : 4 ≤ k) (hp : p.Prime
         rw [hH_exact, hM1, one_mul, hB1_empty, Finset.sum_empty, add_zero]
         have hA_eq : A.card = k - 3 := by omega
         rw [hA_eq, hpow_step]; ring
-      -- Helper over unsorted positive triple of product boxV.
+      -- Helper for a sorted positive triple a ≤ b ≤ c of product boxV.
       have hperm : ∀ {a b c : ℕ}, 0 < a → 0 < b → 0 < c → a ≤ b → b ≤ c →
           a * b * c = boxV →
           boxS ≤ a * b + b * c + c * a ∧

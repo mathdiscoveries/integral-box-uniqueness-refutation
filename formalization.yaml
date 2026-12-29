@@ -31,9 +31,9 @@ sources:
     id: "https://arxiv.org/abs/2602.02349"
     type: paper
     location: "https://arxiv.org/abs/2602.02349"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Also published in Journal of Number Theory 289 (2026), 85-95. Section 1 (after eq. (1.1)) leaves uniqueness of the minimizing sorted edge tuple for problem (P_{n,k}) open for k >= 3, reporting numerical tests for k in {3, 4, 5} and n <= 10^8."
+    note: "Also published in Journal of Number Theory 289 (2026), 85-95. C04 (unique_dim_two) independently proves the dimension-2 uniqueness consequence of equation (1.1) in Section 1, without the explicit divisor formula. Section 1 (after eq. (1.1)) also leaves uniqueness of the minimizing sorted edge tuple for problem (P_{n,k}) open for k >= 3, reporting numerical tests for k in {3, 4, 5} and n <= 10^8."
   - title: "formal-conjectures PR 8687"
     authors:
       - "wiseguy325"
@@ -78,7 +78,7 @@ sources:
     location: "https://math-experiments.bernhard.im/experiments/002/"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "Earlier note (2026-12-08; main results read, Lean not run): infinitely many squarefree volumes with exactly two minimal boxes in dimension 3, with lifts to higher dimensions. This package independently proves non-uniqueness at volume V = 136541609120."
+    note: "Earlier note (2026-12-08; main results read, Lean not run): infinitely many squarefree volumes with exactly two minimal boxes in dimension 3, with lifts to higher dimensions. This package independently proves the failure of general uniqueness (C01, not_minimum_surface_box_unique) by the counterexample at V = 136541609120 (C02, counterexample_dim_three). V is divisible by 4, and the squarefree family is not formalized here."
   - title: "rotge-tenenbaum-disproof"
     authors:
       - "Josh Roberts"
@@ -87,7 +87,7 @@ sources:
     location: "https://github.com/jrobert1430-cyber/rotge-tenenbaum-disproof"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "GitHub repository (first commit dated 2026-12-09T10:06Z; created on GitHub 2026-12-09T22:45Z) naming a dimension-3 counterexample volume."
+    note: "GitHub repository (first commit dated 2026-12-09T10:06Z; created on GitHub 2026-12-09T22:45Z) naming a dimension-3 counterexample volume. This package independently proves the failure of general uniqueness (C01, not_minimum_surface_box_unique) by the counterexample at V = 136541609120 (C02, counterexample_dim_three)."
   - title: "rotge-tenenbaum-all-k-infinite"
     authors:
       - "Josh Roberts"
@@ -96,7 +96,7 @@ sources:
     location: "https://github.com/jrobert1430-cyber/rotge-tenenbaum-all-k-infinite"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "GitHub repository (first commit dated 2026-12-09T23:57Z; created on GitHub 2026-12-11T03:16Z) using the same repeated-prime padding."
+    note: "GitHub repository (first commit dated 2026-12-09T23:57Z; created on GitHub 2026-12-11T03:16Z) using the same repeated-prime padding. This package independently proves non-uniqueness for infinitely many volumes in every dimension k >= 3 (C03, nonunique_all_dims_infinitely_many), where its proof uses repeated-prime padding for k >= 4. The sharp cutoff p >= 3607 is the separate theorem C09 (padded_boxes_minimal_iff_ge_3607)."
   - title: "Kernel-Verified Lean 4.36 Disproof of Rotge & Tenenbaum's Integral Box Uniqueness Conjecture (arXiv:2602.02349)"
     authors:
       - "Josh Roberts"
@@ -199,7 +199,7 @@ related_formalizations:
     note: "Earlier Zenodo deposit (Josh Roberts, 2026-12-09T22:44Z; API record and main.tex consulted, tarball not executed) describing a standalone Lean 4.36.0 dimension-3 disproof of Arxiv.«2602.02349».minimum_surface_box_unique; our package is an independent Lean 4.35 / Mathlib formalization at explicit volume V = 136541609120 covering k = 2 uniqueness, exact 3D multiplicity 2, prime-cube scaling, and the sharp all-k >= 4 prime-padding cutoff p >= 3607."
 
 status:
-  scope: "Pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique existence for all n >= 1 when k = 2, i.e. the uniqueness consequence of equation (1.1) without stating the explicit divisor formula; non-unique for infinitely many volumes in every dimension k >= 3), adapting the four core problem definitions, Decidable instances, edge_le_volume, five small unit tests, and negated uniqueness target from google-deepmind/formal-conjectures (commit a61ab09632df039ef8381b6ac8accc5ce4d954d7, Apache-2.0, zero imports), and following earlier disproofs posted by formal-conjectures PR 8687 (2026-11-29; k = 3 Lean disproof), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), Julian Mostbauer (2026-12-07; Lean disproof for every k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; deposit describing a Lean 4.36 disproof; GitHub repos rotge-tenenbaum-disproof and rotge-tenenbaum-all-k-infinite). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 declarations listed in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only; declaration alignment between Challenge.lean and Solution.lean is checked locally in IntegralBoxUniqueness/receipt.json, and .github/workflows/palomar-preflight.yml configures full Palomar Comparator preflight. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface."
+  scope: "Pure-kernel Lean 4 formalization of the Rotge-Tenenbaum (2026) integral-box uniqueness dichotomy (unique existence for all n >= 1 when k = 2, i.e. the uniqueness consequence of equation (1.1) without stating the explicit divisor formula; non-unique for infinitely many volumes in every dimension k >= 3), adapting the four core problem definitions, Decidable instances, edge_le_volume, five small unit tests, and negated uniqueness target from google-deepmind/formal-conjectures (commit a61ab09632df039ef8381b6ac8accc5ce4d954d7, Apache-2.0, zero imports), and following earlier disproofs posted by formal-conjectures PR 8687 (2026-11-29; k = 3 Lean disproof), Robert Smith (2026-11-29; k = 3 volume 3232819590, Lean proof), Yi Yu (2026-12-06, doi:10.5281/zenodo.24889582; infinite non-uniqueness for all k >= 3), Julian Mostbauer (2026-12-07; Lean disproof for every k >= 3), and Josh Roberts (2026-12-09, doi:10.5281/zenodo.25026287; deposit describing a Lean 4.36 disproof; GitHub repos rotge-tenenbaum-disproof and rotge-tenenbaum-all-k-infinite). Uses volume V = 136541609120 (distinct from Smith's 3232819590) with exact minimizer multiplicity 2 and proves the sharp prime-padding threshold p >= 3607 (exact multiplicity 2) for all k >= 4. All 9 declarations listed in comparator.json (7 core theorems and 2 supporting propositions; 9 of 9 claims; companion archive https://mathdiscoveries.org/results/integral-box-uniqueness-refutation) are proved in Solution.lean and the audited IntegralBoxUniqueness library (14 public theorems and lemmas explicitly listed in IntegralBoxUniqueness/Verify.lean) with zero sorry, zero native_decide, and standard axioms only; declaration alignment between Challenge.lean and Solution.lean is checked locally in IntegralBoxUniqueness/receipt.json, and .github/workflows/palomar-preflight.yml configures full Palomar Comparator preflight. Challenge.lean intentionally holds 9 sorry specification placeholders per the Palomar Comparator interface. IntegralBoxUniqueness/Verify.lean lists the axioms of 14 declarations; 19 theorems in IntegralBoxUniqueness/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

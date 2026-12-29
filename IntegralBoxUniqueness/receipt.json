@@ -84,9 +84,10 @@
       "IntegralBoxUniqueness.paddedEdge (IntegralBoxUniqueness.Defs)"
     ],
     "custom_definition_count": 10,
-    "spec_comparator_checked": 18,
+    "spec_comparator_checked": 19,
     "spec_comparator_theorems_checked": 9,
-    "spec_comparator_definitions_checked": 9,
+    "spec_comparator_definitions_checked": 10,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -500,11 +501,11 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "IntegralBoxUniqueness/Sanity.lean",
   "source_files": 7,
-  "sources_sha256": "90e7db54e6416a66d9ab9804dd79cf4fe4ef2ff1fecfda77dcebd1ae6ebe4b98",
+  "sources_sha256": "1770473bcff72e2d81235dc2dd8e33b16a0f32bb1838a2c1da18b06fbc48defc",
   "per_file_sha256": {
     "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
-    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
-    "IntegralBoxUniqueness/Defs.lean": "3d050ac4eca960f466aea504f20c21eac572572ae97ff1fb6a55fcebde9f27f6",
+    "IntegralBoxUniqueness/AllDims.lean": "b527bb1aa3ee1d353fab43c90a8d3a182d2b02f3226fba442be0a7336186d7d3",
+    "IntegralBoxUniqueness/Defs.lean": "8a2cef50a11e9f1d62e36169765db9bd28a0949270650b7ff229f35e6f5d40d0",
     "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
     "IntegralBoxUniqueness/DimTwo.lean": "e31fa371c499312413af75e5fd27a5e8d25410f6827a137e48bffd158acf8257",
     "IntegralBoxUniqueness/Sanity.lean": "3aea036ebd0218f7a9f624c42bc6201a8a7effa551c93069ae20759eb74a186f",
@@ -513,8 +514,8 @@
   "inputs_sha256": {
     "IntegralBoxUniqueness/Verify.lean": "40da10119ec1e637bf5fa1c8fdff5c578aa4f83598a5d01487c56e513f067d3a",
     "IntegralBoxUniqueness.lean": "7eaf998e16a4ee7fecc4e4145726eb731a504ecb6308c4f24b205bfe0a79d984",
-    "IntegralBoxUniqueness/AllDims.lean": "78177f88ee319131cccfe43a233563e7983dc9d1535454226ac178c88bd7e56a",
-    "IntegralBoxUniqueness/Defs.lean": "3d050ac4eca960f466aea504f20c21eac572572ae97ff1fb6a55fcebde9f27f6",
+    "IntegralBoxUniqueness/AllDims.lean": "b527bb1aa3ee1d353fab43c90a8d3a182d2b02f3226fba442be0a7336186d7d3",
+    "IntegralBoxUniqueness/Defs.lean": "8a2cef50a11e9f1d62e36169765db9bd28a0949270650b7ff229f35e6f5d40d0",
     "IntegralBoxUniqueness/DimThree.lean": "cf2032180221d33045b3589f0fb9e8303b0f46a9392bf5cfa1f589a09d97337a",
     "IntegralBoxUniqueness/DimTwo.lean": "e31fa371c499312413af75e5fd27a5e8d25410f6827a137e48bffd158acf8257",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
